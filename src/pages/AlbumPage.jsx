@@ -46,6 +46,8 @@ export default function AlbumPage() {
   }
 
   const activeImage = activeIndex === null ? null : albumImages[activeIndex];
+  const previousImage = activeIndex === null ? null : albumImages[(activeIndex - 1 + albumImages.length) % albumImages.length];
+  const nextImage = activeIndex === null ? null : albumImages[(activeIndex + 1) % albumImages.length];
   const visibleImages = albumImages.slice(0, visibleCount);
 
   function markImageLoaded(src) {
@@ -88,6 +90,12 @@ export default function AlbumPage() {
             Load more photos
           </button>
         ))}
+        {visibleCount >= albumImages.length && (
+          <p className="album-page__note">
+            These photos show examples of plumbing, water metering and related site work.{' '}
+            <a href="/contact">Contact Lee Plumbing</a> to discuss your project requirements.
+          </p>
+        )}
       </div>
 
       <dialog
@@ -112,11 +120,16 @@ export default function AlbumPage() {
               </button>
             </header>
             <div className="album-viewer__stage">
-              <button className="album-viewer__control" type="button" onClick={() => moveImage(-1)} aria-label="Previous image">
+              <button className="album-viewer__preview" type="button" onClick={() => moveImage(-1)} aria-label={`View previous image: ${previousImage.title}`}>
+                <img src={previousImage.src} alt="" />
                 <ChevronLeft size={28} aria-hidden="true" />
               </button>
-              <img className="album-viewer__image" src={activeImage.src} alt={activeImage.alt} />
-              <button className="album-viewer__control" type="button" onClick={() => moveImage(1)} aria-label="Next image">
+              <div className="album-viewer__main" data-image-loaded={loadedImages.has(activeImage.src)}>
+                {!loadedImages.has(activeImage.src) && <span className="album-viewer__skeleton" aria-hidden="true" />}
+                <img className="album-viewer__image" src={activeImage.src} alt={activeImage.alt} onLoad={() => markImageLoaded(activeImage.src)} />
+              </div>
+              <button className="album-viewer__preview" type="button" onClick={() => moveImage(1)} aria-label={`View next image: ${nextImage.title}`}>
+                <img src={nextImage.src} alt="" />
                 <ChevronRight size={28} aria-hidden="true" />
               </button>
             </div>
