@@ -92,7 +92,7 @@ function HomeReviews() {
   }
 
   return (
-    <section className="home-reviews section" aria-labelledby="home-reviews-title">
+    <section className="home-reviews home-brush-section section" aria-labelledby="home-reviews-title">
       <div className="container">
         <div className="home-section-heading home-reviews__heading" data-scroll-reveal>
           <div>
@@ -124,6 +124,7 @@ function HomeReviews() {
           {visibleCount < customerReviews.length && <span className="home-reviews__sentinel" ref={moreReviewsRef} aria-hidden="true" />}
         </div>
       </div>
+      <BrushDivider fill="var(--color-background-muted)" />
     </section>
   );
 }
@@ -183,7 +184,7 @@ export default function HomePage() {
         <BrushDivider />
       </section>
 
-      <section className="home-services section" aria-labelledby="home-services-title">
+      <section className="home-services home-brush-section section" aria-labelledby="home-services-title">
         <div className="container">
           <div className="home-section-heading" data-scroll-reveal>
             <div>
@@ -223,9 +224,10 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+        <BrushDivider fill="var(--color-background)" />
       </section>
 
-      <section className="home-sectors section" aria-labelledby="home-sectors-title">
+      <section className="home-sectors home-brush-section section" aria-labelledby="home-sectors-title">
         <div className="home-sectors__inner container">
           <figure className="home-sectors__image-wrap" data-scroll-reveal="left">
             <img
@@ -256,9 +258,10 @@ export default function HomePage() {
             </a>
           </div>
         </div>
+        <BrushDivider fill="var(--color-background-subtle)" />
       </section>
 
-      <section className="home-approach section" aria-labelledby="home-approach-title">
+      <section className="home-approach home-brush-section section" aria-labelledby="home-approach-title">
         <div className="home-approach__inner container" data-scroll-reveal>
           <div>
             <p className="home-eyebrow home-eyebrow--light">Our approach</p>
@@ -275,7 +278,7 @@ export default function HomePage() {
 
       <HomeReviews />
 
-      <section className="home-contact section" aria-labelledby="home-contact-title">
+      <section className="home-contact home-brush-section section" aria-labelledby="home-contact-title">
         <div className="home-contact__inner container" data-scroll-reveal>
           <div>
             <p className="home-eyebrow home-eyebrow--light">Start a conversation</p>
