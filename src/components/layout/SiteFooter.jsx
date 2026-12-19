@@ -1,10 +1,8 @@
 import React from 'react';
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import logoUrl from '../../assets/lee_plumbing_logo_light.png';
+import { businessAddress, businessEmail, businessPhone } from '../../data/contact.js';
 import { companyLinks, serviceLinks } from '../../data/navigation.js';
-
-const phone = '076 405 8798';
-const email = 'netshivhazwaulueoholdings@gmail.com';
 
 export default function SiteFooter() {
   return (
@@ -36,15 +34,15 @@ export default function SiteFooter() {
 
         <div className="site-footer__column site-footer__contact-column">
           <h2>Get in touch</h2>
-          <a className="site-footer__contact-item" href="tel:0764058798">
-            <Phone size={17} aria-hidden="true" /><span>{phone}</span>
+          <a className="site-footer__contact-item" href={businessPhone.href}>
+            <Phone size={17} aria-hidden="true" /><span>{businessPhone.display}</span>
           </a>
-          <a className="site-footer__contact-item" href={`mailto:${email}`}>
-            <Mail size={17} aria-hidden="true" /><span>{email}</span>
+          <a className="site-footer__contact-item" href={`mailto:${businessEmail}`}>
+            <Mail size={17} aria-hidden="true" /><span>{businessEmail}</span>
           </a>
           <div className="site-footer__contact-item site-footer__address">
             <MapPin size={17} aria-hidden="true" />
-            <span>02 Ramokgopa, Atteridgeville,<br />Gauteng, 0008, South Africa</span>
+            <span>{businessAddress}</span>
           </div>
         </div>
       </div>

@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Droplets, Menu, Phone, Wrench, X } from 'lucide-react';
 import logoUrl from '../../assets/lee_plumbing_logo.png';
+import { businessEmail, businessPhone } from '../../data/contact.js';
 import { primaryLinks, serviceLinks } from '../../data/navigation.js';
 
-const phoneDisplay = '076 405 8798';
-const phoneHref = 'tel:0764058798';
-const email = 'netshivhazwaulueoholdings@gmail.com';
+const { display: phoneDisplay, href: phoneHref } = businessPhone;
 
 function BrandWordmark() {
   return (
@@ -130,7 +129,7 @@ export default function SiteHeader() {
             Request a quote <ArrowRight size={15} aria-hidden="true" />
           </a>
           <div className="utility-bar__right">
-            <a className="utility-bar__detail utility-bar__email" href={`mailto:${email}`}>{email}</a>
+            <a className="utility-bar__detail utility-bar__email" href={`mailto:${businessEmail}`}>{businessEmail}</a>
             <a className="utility-bar__contact" href="/contact">Contact Us</a>
           </div>
         </div>

@@ -45,7 +45,7 @@ Build this as a multi-page site with separate routes and page components:
 
 A Projects page can be added after approved, verified project information and images are available. Shared navigation and layout belong in `src/components/layout`; route-level content belongs in `src/pages`.
 
-The shared header currently has an upper contact strip and a lower navigation row. The lower row stays visible while scrolling. Its Services menu uses the six service areas in the brief, with a mobile accordion at smaller widths. The page links use the planned paths above; page components and routing will be added with the pages.
+The shared header has an upper contact strip and a lower navigation row. The lower row stays visible while scrolling. Its Services menu uses the six service areas in the brief, with a mobile accordion at smaller widths. The Home page now has a dark hero and a set of light service, sector, approach, and contact sections. The remaining page links use the planned paths above; their page components and routing will be added as those pages are built.
 
 ## Design direction
 
