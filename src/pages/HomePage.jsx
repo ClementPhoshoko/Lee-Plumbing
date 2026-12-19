@@ -229,7 +229,7 @@ export default function HomePage() {
           </div>
           <div className="home-services__album-link" data-scroll-reveal>
             <Link className="text-link" to="/album">
-              View album <ArrowRight size={16} aria-hidden="true" />
+              See our work <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

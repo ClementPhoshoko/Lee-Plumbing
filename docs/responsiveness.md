@@ -36,6 +36,15 @@ At tablet and mobile widths, the upper utility bar shows the Request a quote act
 - Use intrinsic content height. Avoid fixed heights for text sections and cards; constrain images with aspect ratios or `clamp()` only where the visual composition needs it.
 - Keep headings and paragraphs at readable measure. Use fluid typography and allow natural wrapping; do not force line breaks for specific screen widths.
 
+## Shared navigation and footer
+
+- Keep the desktop navigation and full mega menu while they fit without squeezing the logo, links, or call action. At the tablet breakpoint (900px and below), use the mobile menu and its collapsible Services list.
+- Keep the mobile menu within the viewport height with its own vertical scrolling when needed. Main menu rows and service submenu rows should provide at least a 44px touch target.
+- At tablet and mobile widths, show the Request a quote action in the upper utility bar in place of the supporting message. Hide the email on narrow phones when space is limited; retain Contact Us.
+- Footer: use four columns on wide screens, two columns on tablet and standard phones, then one column on very narrow phones (380px and below). Keep the brand description and contact information readable at every width.
+- Allow long email addresses, legal entity names, and service labels to wrap. Footer links and contact links should remain easy to tap without creating horizontal page overflow.
+- Keep footer content in a logical reading order when columns collapse. Do not hide contact details or navigation links on mobile.
+
 ## Homepage sections
 
 ### Hero
