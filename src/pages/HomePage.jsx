@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Phone, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import sectorImage from '../assets/who_we_serve.jpeg';
@@ -7,6 +7,30 @@ import { businessPhone } from '../data/contact.js';
 import { clientGroups } from '../data/sectors.js';
 import { serviceLinks } from '../data/services.js';
 import { customerReviews } from '../data/reviews.js';
+
+function useHomeScrollMotion() {
+  useLayoutEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const elements = document.querySelectorAll('.home-page [data-scroll-reveal]');
+    if (!elements.length) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+
+    document.documentElement.classList.add('home-motion-ready');
+    elements.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('home-motion-ready');
+      elements.forEach((element) => element.classList.remove('is-visible'));
+    };
+  }, []);
+}
 
 function HomeReviews() {
   const [visibleCount, setVisibleCount] = useState(4);
@@ -70,7 +94,7 @@ function HomeReviews() {
   return (
     <section className="home-reviews section" aria-labelledby="home-reviews-title">
       <div className="container">
-        <div className="home-section-heading home-reviews__heading">
+        <div className="home-section-heading home-reviews__heading" data-scroll-reveal>
           <div>
             <p className="home-eyebrow home-eyebrow--light">Customer feedback</p>
             <h2 id="home-reviews-title">Good service starts with listening.</h2>
@@ -84,10 +108,10 @@ function HomeReviews() {
             </button>
           </div>
         </div>
-        <div className="home-reviews__grid" id="home-reviews-list" ref={reviewsTrackRef} role="region" aria-label="Customer reviews" tabIndex={0}>
+        <p className="home-reviews__draft-note">Draft reviews and ratings for layout approval.</p>
+        <div className="home-reviews__grid" id="home-reviews-list" ref={reviewsTrackRef} role="region" aria-label="Customer reviews" tabIndex={0} data-scroll-reveal>
           {customerReviews.slice(0, visibleCount).map(({ quote, name, rating }) => (
             <figure className="home-review" key={name}>
-              <span className="home-review__sample">Sample</span>
               <div className="home-review__rating" role="img" aria-label={`${rating} out of 5 stars`}>
                 {Array.from({ length: 5 }, (_, index) => (
                   <Star key={index} size={16} fill={index < rating ? 'currentColor' : 'none'} aria-hidden="true" />
@@ -127,11 +151,13 @@ function BrushDivider() {
 }
 
 export default function HomePage() {
+  useHomeScrollMotion();
+
   return (
     <div className="home-page">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero__content container">
-          <div className="home-hero__copy">
+          <div className="home-hero__copy" data-scroll-reveal="left">
             <p className="home-eyebrow">Lee Plumbing · Gauteng, South Africa</p>
             <h1 id="home-title">Dependable plumbing and water support.</h1>
             <p className="home-hero__summary">
@@ -146,7 +172,7 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <figure className="home-hero__image">
+          <figure className="home-hero__image" data-scroll-reveal="right">
             <img src={heroImage} alt="Plumbing maintenance, water-meter work and pipe repairs" />
             <figcaption>
               Plumbing <span>•</span> Water metering maintenance <span>•</span>
@@ -159,7 +185,7 @@ export default function HomePage() {
 
       <section className="home-services section" aria-labelledby="home-services-title">
         <div className="container">
-          <div className="home-section-heading">
+          <div className="home-section-heading" data-scroll-reveal>
             <div>
               <p className="home-eyebrow home-eyebrow--light">Our services</p>
               <h2 id="home-services-title">Practical support across plumbing and supply.</h2>
@@ -168,7 +194,7 @@ export default function HomePage() {
               View all services <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <div className="service-grid">
+          <div className="service-grid" data-scroll-reveal>
             {serviceLinks.map(({ label, description, href, image, imageAlt, imagePosition }) => (
               <article className="service-card" key={href}>
                 <a className="service-card__link" href={href}>
@@ -191,7 +217,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <div className="home-services__album-link">
+          <div className="home-services__album-link" data-scroll-reveal>
             <Link className="text-link" to="/album">
               View album <ArrowRight size={16} aria-hidden="true" />
             </Link>
@@ -201,14 +227,14 @@ export default function HomePage() {
 
       <section className="home-sectors section" aria-labelledby="home-sectors-title">
         <div className="home-sectors__inner container">
-          <figure className="home-sectors__image-wrap">
+          <figure className="home-sectors__image-wrap" data-scroll-reveal="left">
             <img
               src={sectorImage}
               alt="Plumbing technician working on pipe fittings while wearing protective equipment"
               loading="lazy"
             />
           </figure>
-          <div className="home-sectors__intro">
+          <div className="home-sectors__intro" data-scroll-reveal="right">
             <p className="home-eyebrow home-eyebrow--light">
               <ArrowRight size={14} aria-hidden="true" /> Who we serve
             </p>
@@ -219,7 +245,7 @@ export default function HomePage() {
             </p>
             <ul className="client-list">
               {clientGroups.map((group) => (
-                <li key={group}>
+                <li key={group} data-scroll-reveal>
                   <span className="client-list__check"><Check size={14} strokeWidth={2.5} aria-hidden="true" /></span>
                   <span>{group}</span>
                 </li>
@@ -233,7 +259,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-approach section" aria-labelledby="home-approach-title">
-        <div className="home-approach__inner container">
+        <div className="home-approach__inner container" data-scroll-reveal>
           <div>
             <p className="home-eyebrow home-eyebrow--light">Our approach</p>
             <h2 id="home-approach-title">Clear communication. Careful attention to scope.</h2>
@@ -249,7 +275,7 @@ export default function HomePage() {
       <HomeReviews />
 
       <section className="home-contact section" aria-labelledby="home-contact-title">
-        <div className="home-contact__inner container">
+        <div className="home-contact__inner container" data-scroll-reveal>
           <div>
             <p className="home-eyebrow home-eyebrow--light">Start a conversation</p>
             <h2 id="home-contact-title">Have a plumbing, metering or maintenance requirement?</h2>
