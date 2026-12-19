@@ -1,11 +1,15 @@
 import React from 'react';
+import SiteFooter from './components/layout/SiteFooter.jsx';
+import SiteHeader from './components/layout/SiteHeader.jsx';
 
 function App() {
   return (
-    <main>
-      <h1>Lee Plumbing</h1>
-      <p>React is running.</p>
-    </main>
+    <div className="app-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <SiteHeader />
+      <main className="app-main" id="main-content" />
+      <SiteFooter />
+    </div>
   );
 }
 

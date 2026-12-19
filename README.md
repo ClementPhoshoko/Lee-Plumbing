@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Vite prints a local URL in the terminal. Open that URL to see the minimal React render. Use `npm run build` to create a production build and `npm run preview` to preview it locally.
+Vite prints a local URL in the terminal. Open it to see the shared header and footer shell. Use `npm run build` to create a production build and `npm run preview` to preview it locally.
 
 ## Project structure
 
@@ -20,7 +20,7 @@ src/
 ├── components/
 │   ├── layout/              Shared site shell: header, footer, navigation
 │   └── ui/                  Reusable interface elements
-├── data/                    Structured content used by pages
+├── data/                    Structured content, including navigation.js
 ├── hooks/                   Shared React hooks
 ├── pages/                   One page component per route
 ├── services/                API and external service integrations
@@ -44,6 +44,8 @@ Build this as a multi-page site with separate routes and page components:
 - Contact Us
 
 A Projects page can be added after approved, verified project information and images are available. Shared navigation and layout belong in `src/components/layout`; route-level content belongs in `src/pages`.
+
+The shared header currently has an upper contact strip and a lower navigation row. The lower row stays visible while scrolling. Its Services menu uses the six service areas in the brief, with a mobile accordion at smaller widths. The page links use the planned paths above; page components and routing will be added with the pages.
 
 ## Design direction
 
