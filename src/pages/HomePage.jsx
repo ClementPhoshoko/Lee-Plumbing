@@ -128,7 +128,7 @@ function HomeReviews() {
   );
 }
 
-function BrushDivider() {
+function BrushDivider({ fill = 'var(--color-background-subtle)' }) {
   return (
     <svg
       className="brush-divider"
@@ -139,11 +139,11 @@ function BrushDivider() {
     >
       <path
         d="M0 62 22 58 38 65 61 54 80 60 103 47 119 57 141 50 161 62 183 53 202 59 226 45 244 55 264 52 281 64 304 52 325 59 347 46 366 58 386 50 408 62 429 54 450 65 472 49 490 57 511 45 531 58 553 52 572 63 594 48 613 57 635 42 653 55 675 50 697 65 717 53 738 59 759 46 778 58 799 50 821 63 841 52 862 59 884 43 902 55 925 49 945 64 964 52 986 60 1008 45 1027 56 1047 49 1068 64 1088 54 1108 60 1130 46 1149 58 1171 50 1190 64 1210 52 1232 59 1254 43 1273 56 1294 49 1315 64 1336 53 1358 60 1380 46 1400 57 1420 51 1440 60V108H0Z"
-        fill="var(--color-background-subtle)"
+        fill={fill}
       />
       <path
         d="m0 74 18-4 17 8 21-8 20 7 19-8 17 7 20-6 16 9 21-7 19 7 20-8 20 7 19-6 22 8 20-7 19 7 22-8 19 7 20-6 22 9 19-8 22 7 19-8 19 7 22-7 19 8 22-9 19 8 21-7 20 9 19-8 22 7 19-9 21 9 20-7 21 8 20-8 21 7 21-9 19 8 22-6 20 9 19-8 21 7 22-9 19 9 21-7 21 7 19-9 23 8 19-7 20 9 22-8 19 7 21-9 19 9 22-7 20 8 20-9 20 8 23-7 19 9 21-8 20 8 21-9 21 8 19-6 22 8 20-9 21 8 19-7 22 8 21-9 19 8 22-7 18 7v34H0Z"
-        fill="var(--color-background-subtle)"
+        fill={fill}
         opacity=".9"
       />
     </svg>
@@ -270,6 +270,7 @@ export default function HomePage() {
             personnel, dependable sourcing and transparent invoicing.
           </p>
         </div>
+        <BrushDivider fill="var(--color-background)" />
       </section>
 
       <HomeReviews />
@@ -290,6 +291,7 @@ export default function HomePage() {
             </a>
           </div>
         </div>
+        <BrushDivider fill="var(--neutral-900)" />
       </section>
     </div>
   );

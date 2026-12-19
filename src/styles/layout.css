@@ -355,7 +355,7 @@
 .client-list__check { width: 1.4rem; height: 1.4rem; flex: 0 0 auto; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--brand-blue-700); color: var(--color-text-inverted); }
 .home-sectors__intro > .button { margin-top: var(--space-8); }
 
-.home-approach { background: var(--color-background-subtle); }
+.home-approach { position: relative; overflow: hidden; padding-bottom: clamp(6rem, 8vw, 7.5rem); background: var(--color-background-subtle); }
 .home-approach__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.75fr); align-items: center; gap: clamp(3rem, 9vw, 9rem); }
 .home-approach__inner > p { max-width: 35rem; font-size: var(--text-lg); }
 
@@ -373,7 +373,7 @@
 .home-review figcaption { margin-top: var(--space-6); color: var(--color-text-secondary); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); }
 .home-reviews__sentinel { width: 1px; flex: 0 0 1px; }
 
-.home-contact { background: var(--color-background-muted); }
+.home-contact { position: relative; overflow: hidden; padding-bottom: clamp(6rem, 8vw, 7.5rem); background: var(--color-background-muted); }
 .home-contact__inner { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
 .home-contact__inner > div:first-child > p:not(.home-eyebrow) { margin-top: 0.9rem; }
 .home-contact__actions { flex: 0 0 auto; display: grid; justify-items: start; gap: 1rem; }
