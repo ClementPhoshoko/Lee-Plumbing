@@ -1,16 +1,10 @@
 import React from 'react';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, Check, Phone } from 'lucide-react';
+import sectorImage from '../assets/who_we_serve.jpeg';
+import heroImage from '../assets/home_hero_section_image.jpeg';
 import { businessPhone } from '../data/contact.js';
-import { serviceLinks } from '../data/navigation.js';
-
-const clientGroups = [
-  'Government and public entities',
-  'Municipalities and public facilities',
-  'Construction and building contractors',
-  'Property and facilities managers',
-  'Schools and commercial premises',
-  'Residential clients',
-];
+import { clientGroups } from '../data/sectors.js';
+import { serviceLinks } from '../data/services.js';
 
 function BrushDivider() {
   return (
@@ -39,24 +33,28 @@ export default function HomePage() {
     <div className="home-page">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero__content container">
-          <p className="home-eyebrow">Lee Plumbing · Gauteng, South Africa</p>
-          <h1 id="home-title">Reliable plumbing. Dependable water &amp; maintenance solutions.</h1>
-          <p className="home-hero__summary">
-            Plumbing maintenance and repairs, water-meter maintenance, materials
-            supply, facility support, construction support and general procurement.
-          </p>
-          <div className="home-hero__actions">
-            <a className="button button--light" href="/contact">
-              Request a quote <ArrowRight size={17} aria-hidden="true" />
-            </a>
-            <a className="home-hero__secondary-link" href="/services">
-              Explore our services <ArrowRight size={17} aria-hidden="true" />
-            </a>
+          <div className="home-hero__copy">
+            <p className="home-eyebrow">Lee Plumbing · Gauteng, South Africa</p>
+            <h1 id="home-title">Dependable plumbing and water support.</h1>
+            <p className="home-hero__summary">
+              Maintenance and supply support for homes, facilities and projects.
+            </p>
+            <div className="home-hero__actions">
+              <a className="button button--light" href="/contact">
+                Request a quote <ArrowRight size={17} aria-hidden="true" />
+              </a>
+              <a className="home-hero__secondary-link" href="/services">
+                Explore services <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </div>
           </div>
-          <p className="home-hero__qualification">
-            Work is undertaken subject to capacity, qualifications, registrations
-            and project requirements.
-          </p>
+          <figure className="home-hero__image">
+            <img src={heroImage} alt="Plumbing maintenance, water-meter work and pipe repairs" />
+            <figcaption>
+              Plumbing <span>•</span> Water metering maintenance <span>•</span>
+              Pipe &amp; fittings supply <span>•</span> General procurement
+            </figcaption>
+          </figure>
         </div>
         <BrushDivider />
       </section>
@@ -72,17 +70,27 @@ export default function HomePage() {
               View all services <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <div className="service-list">
-            {serviceLinks.map(({ label, description, href, Icon }, index) => (
-              <a className="service-list__item" href={href} key={href}>
-                <span className="service-list__number">0{index + 1}</span>
-                <span className="service-list__icon"><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-                <span className="service-list__copy">
-                  <span className="service-list__title">{label}</span>
-                  <span className="service-list__description">{description}</span>
-                </span>
-                <ArrowRight className="service-list__arrow" size={18} aria-hidden="true" />
-              </a>
+          <div className="service-grid">
+            {serviceLinks.map(({ label, description, href, image, imageAlt, imagePosition }) => (
+              <article className="service-card" key={href}>
+                <a className="service-card__link" href={href}>
+                  <div className="service-card__image-wrap">
+                    <img
+                      src={image}
+                      alt={imageAlt}
+                      loading="lazy"
+                      style={imagePosition ? { objectPosition: imagePosition } : undefined}
+                    />
+                  </div>
+                  <div className="service-card__content">
+                    <h3>{label}</h3>
+                    <p>{description}</p>
+                    <span className="service-card__more">
+                      Learn more <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
+              </article>
             ))}
           </div>
         </div>
@@ -90,20 +98,34 @@ export default function HomePage() {
 
       <section className="home-sectors section" aria-labelledby="home-sectors-title">
         <div className="home-sectors__inner container">
+          <figure className="home-sectors__image-wrap">
+            <img
+              src={sectorImage}
+              alt="Plumbing technician working on pipe fittings while wearing protective equipment"
+              loading="lazy"
+            />
+          </figure>
           <div className="home-sectors__intro">
-            <p className="home-eyebrow home-eyebrow--light">Who we serve</p>
+            <p className="home-eyebrow home-eyebrow--light">
+              <ArrowRight size={14} aria-hidden="true" /> Who we serve
+            </p>
             <h2 id="home-sectors-title">Support for different places and project needs.</h2>
             <p>
               Lee Plumbing works with public- and private-sector clients. Public
               sector engagements are subject to the relevant procurement process.
             </p>
-            <a className="text-link" href="/sectors">
+            <ul className="client-list">
+              {clientGroups.map((group) => (
+                <li key={group}>
+                  <span className="client-list__check"><Check size={14} strokeWidth={2.5} aria-hidden="true" /></span>
+                  <span>{group}</span>
+                </li>
+              ))}
+            </ul>
+            <a className="button button--primary" href="/sectors">
               See who we serve <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <ul className="client-list">
-            {clientGroups.map((group) => <li key={group}>{group}</li>)}
-          </ul>
         </div>
       </section>
 

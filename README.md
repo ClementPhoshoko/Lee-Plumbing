@@ -20,7 +20,7 @@ src/
 ├── components/
 │   ├── layout/              Shared site shell: header, footer, navigation
 │   └── ui/                  Reusable interface elements
-├── data/                    Structured content, including navigation.js
+├── data/                    Structured content: contact.js, navigation.js, sectors.js, services.js
 ├── hooks/                   Shared React hooks
 ├── pages/                   One page component per route
 ├── services/                API and external service integrations

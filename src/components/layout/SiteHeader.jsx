@@ -172,7 +172,6 @@ export default function SiteHeader() {
           </nav>
 
           <a className="primary-navigation__call" href={phoneHref}>
-            <span className="primary-navigation__call-label">Call us</span>
             <span className="primary-navigation__call-number">
               <Phone size={16} strokeWidth={2} aria-hidden="true" />
               {phoneDisplay}
