@@ -134,7 +134,7 @@
 .desktop-navigation__link:hover::after,
 .desktop-navigation__link.is-active::after { transform: scaleX(1); }
 .desktop-navigation__trigger svg { transition: transform var(--duration-fast) var(--ease-standard); }
-.desktop-navigation__icon { color: var(--brand-blue-700); flex: 0 0 auto; }
+.desktop-navigation__icon { color: var(--brand-blue-700); flex: 0 0 auto; fill: currentColor; }
 .is-rotated { transform: rotate(180deg); }
 
 .primary-navigation__call {
@@ -220,7 +220,6 @@
 .mega-link:hover .mega-link__arrow, .mega-link:focus-visible .mega-link__arrow { opacity: 1; transform: translateX(0); }
 
 .mega-menu__contact {
-  min-height: 100%;
   padding: 1.35rem;
   display: flex;
   flex-direction: column;
