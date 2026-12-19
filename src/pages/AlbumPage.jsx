@@ -4,7 +4,37 @@ import { albumImages } from '../data/album.js';
 
 export default function AlbumPage() {
   const [activeIndex, setActiveIndex] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(6);
+  const [loadedImages, setLoadedImages] = useState(() => new Set());
+  const [hasScrolled, setHasScrolled] = useState(false);
   const dialogRef = useRef(null);
+  const loadMoreRef = useRef(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    function handleScroll() {
+      setHasScrolled(true);
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sentinel = loadMoreRef.current;
+    if (!hasScrolled || !sentinel || visibleCount >= albumImages.length || !('IntersectionObserver' in window)) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisibleCount((current) => Math.min(current + 6, albumImages.length));
+      }
+    }, { rootMargin: '160px 0px' });
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasScrolled, visibleCount]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -16,24 +46,47 @@ export default function AlbumPage() {
   }
 
   const activeImage = activeIndex === null ? null : albumImages[activeIndex];
+  const visibleImages = albumImages.slice(0, visibleCount);
+
+  function markImageLoaded(src) {
+    setLoadedImages((current) => {
+      if (current.has(src)) return current;
+      const next = new Set(current);
+      next.add(src);
+      return next;
+    });
+  }
 
   return (
     <div className="album-page section">
       <div className="album-page__inner container">
         <div className="album-grid">
-          {albumImages.map((image, index) => (
+          {visibleImages.map((image, index) => (
             <button
               className="album-grid__item"
+              data-image-loaded={loadedImages.has(image.src)}
               key={image.src}
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-label={`View image ${index + 1}: ${image.title}`}
             >
-              <img src={image.src} alt={image.alt} loading="lazy" />
+              {!loadedImages.has(image.src) && <span className="album-grid__skeleton" aria-hidden="true" />}
+              <img src={image.src} alt={image.alt} loading="lazy" onLoad={() => markImageLoaded(image.src)} />
               <span className="album-grid__caption">{image.title}</span>
             </button>
           ))}
         </div>
+        {visibleCount < albumImages.length && ('IntersectionObserver' in window ? (
+          <div className="album-grid__sentinel" ref={loadMoreRef} aria-hidden="true" />
+        ) : (
+          <button
+            className="album-grid__load-more"
+            type="button"
+            onClick={() => setVisibleCount((current) => Math.min(current + 6, albumImages.length))}
+          >
+            Load more photos
+          </button>
+        ))}
       </div>
 
       <dialog

@@ -362,8 +362,18 @@
 .album-grid__item { position: relative; min-width: 0; padding: 0; display: block; overflow: hidden; aspect-ratio: 4 / 3; border: 0; border-radius: var(--card-radius); background: var(--color-background-muted); text-align: left; box-shadow: var(--shadow-xs); transition: box-shadow var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard); }
 .album-grid__item:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .album-grid__item img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard); }
+.album-grid__item[data-image-loaded='false'] img { opacity: 0; }
+.album-grid__skeleton { position: absolute; z-index: 1; inset: 0; overflow: hidden; background: var(--neutral-800); }
+.album-grid__skeleton::after { position: absolute; inset: 0; content: ''; transform: translateX(-100%); background: linear-gradient(105deg, transparent 20%, color-mix(in srgb, var(--neutral-600) 28%, transparent) 50%, transparent 80%); animation: album-skeleton-shimmer var(--duration-skeleton) var(--ease-standard) infinite; }
 .album-grid__item:hover img { transform: scale(1.03); }
-.album-grid__caption { position: absolute; right: 0; bottom: 0; left: 0; padding: var(--space-8) var(--space-5) var(--space-4); background: linear-gradient(0deg, color-mix(in srgb, var(--neutral-900) 94%, transparent), transparent); color: var(--color-text-inverted); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); line-height: var(--line-height-snug); text-align: left; }
+.album-grid__caption { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; padding: var(--space-8) var(--space-5) var(--space-4); background: linear-gradient(0deg, color-mix(in srgb, var(--neutral-900) 94%, transparent), transparent); color: var(--color-text-inverted); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); line-height: var(--line-height-snug); text-align: left; }
+.album-grid__sentinel { height: var(--space-1); }
+.album-grid__load-more { margin: var(--space-8) auto 0; padding: var(--space-3) var(--space-5); display: block; border: 0; border-radius: var(--button-radius); background: var(--color-primary); color: var(--color-text-inverted); font-size: var(--button-font-size); font-weight: var(--button-font-weight); }
+.album-grid__load-more:hover { background: var(--color-primary-hover); }
+
+@keyframes album-skeleton-shimmer {
+  to { transform: translateX(100%); }
+}
 
 .album-viewer { width: min(calc(100% - (2 * var(--space-container-gutter))), var(--container-wide)); max-width: none; max-height: calc(100dvh - (2 * var(--space-6))); padding: var(--space-5); overflow: auto; border: 0; border-radius: var(--radius-lg); background: var(--neutral-900); color: var(--color-text-inverted); }
 .album-viewer::backdrop { background: rgb(16 27 39 / 0.88); }
@@ -458,4 +468,5 @@
   .mega-menu-shell,
   .mega-link__arrow,
   .mobile-navigation__accordion-trigger svg { transition: none; }
+  .album-grid__skeleton::after { animation: none; }
 }
