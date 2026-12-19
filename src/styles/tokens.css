@@ -1,13 +1,9 @@
 /* ==========================================================================
    LEE PLUMBING — DESIGN TOKENS
    Brand direction: logo-led blues, bright corporate surfaces, clean UI.
-   Typography: Inter (Google Fonts), a modern screen-first sans-serif.
+   Typography: self-hosted Inter variable font, a modern screen-first sans-serif.
    Import this file once from your global stylesheet / app entry point.
    ========================================================================== */
-
-/* Google Fonts: Inter variable family.
-   If your build uses a strict CSP, load this family via <link> in the HTML head. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 
 :root {
   /* ------------------------------------------------------------------------
@@ -95,7 +91,7 @@
   /* ------------------------------------------------------------------------
      4. TYPOGRAPHY
      ------------------------------------------------------------------------ */
-  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter Variable", "Helvetica Neue", Arial, sans-serif;
   --font-heading: var(--font-sans);
   --font-body: var(--font-sans);
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
