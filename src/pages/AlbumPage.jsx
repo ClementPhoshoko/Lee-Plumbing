@@ -60,6 +60,7 @@ export default function AlbumPage() {
   return (
     <div className="album-page section">
       <div className="album-page__inner container">
+        <h1 className="album-page__title">Project Gallery</h1>
         <div className="album-grid">
           {visibleImages.map((image, index) => (
             <button
