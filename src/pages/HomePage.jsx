@@ -249,7 +249,7 @@ export default function HomePage() {
             <p className="home-eyebrow home-eyebrow--light">
               <ArrowRight size={14} aria-hidden="true" /> Who we serve
             </p>
-            <h2 id="home-sectors-title">Support for different places and project needs.</h2>
+            <h2 id="home-sectors-title">Plumbing support for homes, facilities and project teams.</h2>
             <p>
               Lee Plumbing works with public- and private-sector clients. Public
               sector engagements are subject to the relevant procurement process.
@@ -277,9 +277,9 @@ export default function HomePage() {
             <h2 id="home-approach-title">Clear communication. Careful attention to scope.</h2>
           </div>
           <p>
-            The company’s stated approach centres on client-focused communication,
-            attention to safety and agreed specifications, suitably qualified
-            personnel, dependable sourcing and transparent invoicing.
+            We focus on clear communication and quotations, safe work to agreed
+            specifications, appropriately qualified personnel, dependable
+            sourcing and transparent invoicing.
           </p>
         </div>
         <BrushDivider fill="var(--color-background)" />

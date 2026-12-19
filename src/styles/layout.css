@@ -256,7 +256,7 @@
 .site-footer__quote-link { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.3rem; color: var(--brand-blue-200); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); }
 .site-footer__quote-link:hover { color: var(--color-text-inverted); }
 
-.site-footer__column { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.site-footer__column { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
 .site-footer__column h2 { margin-bottom: 0.35rem; color: var(--color-text-inverted); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); letter-spacing: 0; }
 .site-footer__column > a:not(.site-footer__contact-item),
 .site-footer__contact-item { color: #B8C8DE; font-size: var(--text-sm); line-height: var(--line-height-snug); }
@@ -325,19 +325,18 @@
 .home-section-heading > .text-link { flex: 0 0 auto; margin: 0 0 0.3rem; }
 .home-reviews__heading > div:first-child { min-width: 0; }
 
-.service-grid { min-width: 0; margin-top: clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-.service-card { min-width: 0; overflow: hidden; background: var(--card-background); border-radius: var(--card-radius); box-shadow: var(--card-shadow); transition: box-shadow var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard); }
-.service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.service-grid { min-width: 0; margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem); }
+.service-card { min-width: 0; overflow: visible; }
 .service-card__link { height: 100%; display: flex; flex-direction: column; color: var(--color-text); }
 .service-card__link:hover { color: var(--color-text); }
-.service-card__image-wrap { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--color-background-muted); }
+.service-card__image-wrap { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--radius-md); background: var(--color-background-muted); }
 .service-card__image-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard); }
-.service-card:hover .service-card__image-wrap img { transform: scale(1.04); }
-.service-card__content { flex: 1; padding: clamp(1rem, 2vw, var(--card-padding)); display: flex; flex-direction: column; align-items: flex-start; }
+.service-card:hover .service-card__image-wrap img { transform: scale(1.02); }
+.service-card__content { flex: 1; padding: var(--space-4) 0 0; display: flex; flex-direction: column; align-items: flex-start; }
 .service-card__content h3 { margin: 0; color: var(--brand-navy-900); font-size: var(--text-lg); font-weight: var(--font-weight-bold); letter-spacing: -0.015em; line-height: var(--line-height-snug); transition: color var(--duration-fast) var(--ease-standard); }
 .service-card:hover .service-card__content h3 { color: var(--brand-blue-700); }
 .service-card__content p { margin-top: var(--space-3); color: var(--color-text-secondary); font-size: var(--text-sm); line-height: var(--line-height-relaxed); }
-.service-card__more { margin-top: auto; padding-top: var(--space-6); display: inline-flex; align-items: center; gap: var(--space-2); color: var(--brand-blue-700); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); transition: gap var(--duration-fast) var(--ease-standard); }
+.service-card__more { margin-top: auto; padding-top: var(--space-4); display: inline-flex; align-items: center; gap: var(--space-2); color: var(--brand-blue-700); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); transition: gap var(--duration-fast) var(--ease-standard); }
 .service-card:hover .service-card__more { gap: var(--space-3); }
 .home-services__album-link { margin-top: var(--space-10); display: flex; justify-content: center; }
 .home-services__album-link .text-link { margin: 0; font-size: var(--text-base); }
@@ -542,7 +541,6 @@
   .site-footer__main { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .site-footer__brand-column,
   .site-footer__contact-column { grid-column: auto; }
-  .site-footer__column { gap: 0; }
   .site-footer__bottom-inner { overflow-wrap: anywhere; }
   .home-page .section { padding-block: 2.75rem; }
   .home-page .home-brush-section { padding-bottom: 4.5rem; }
@@ -557,6 +555,9 @@
 @media (prefers-reduced-motion: reduce) {
   .home-motion-ready .home-page [data-scroll-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   .home-motion-ready .client-list li:nth-child(n) { transition-delay: 0ms !important; }
+  .service-card__image-wrap img,
+  .service-card__more { transition: none; }
+  .service-card:hover .service-card__image-wrap img { transform: none; }
   .desktop-navigation__link::after,
   .mega-menu-shell,
   .mega-link__arrow,

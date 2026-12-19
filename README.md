@@ -28,7 +28,9 @@ src/
 │   └── tokens.css           Global design tokens and base styles
 └── utils/                   Small shared helper functions
 docs/
-└── website-brief.md          Company facts, content brief, and planning reference
+├── design-principles.md       Site-wide design, usability, accessibility, and quality standard
+├── responsiveness.md          Responsive layout and motion rules
+└── website-brief.md           Company facts, content brief, and planning reference
 ```
 
 ## Page plan
@@ -49,6 +51,7 @@ The shared header has an upper contact strip and a lower navigation row. The low
 
 ## Design direction
 
+- Follow `docs/design-principles.md` for the site-wide design and quality standard, and `docs/responsiveness.md` for responsive behavior.
 - Use a clean, modern, bright corporate and modern-industrial look.
 - Favor white and soft neutral surfaces, clear typography, generous spacing, and restrained blue accents.
 - Keep the layout professional and purposeful. Avoid generic card grids, decorative borders, glows, glass effects, excessive gradients, and ornamental animation.
