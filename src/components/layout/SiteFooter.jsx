@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
-import logoUrl from '../../assets/lee_plumbing_logo.png';
+import logoUrl from '../../assets/lee_plumbing_logo_light.png';
 import { companyLinks, serviceLinks } from '../../data/navigation.js';
 
 const phone = '076 405 8798';

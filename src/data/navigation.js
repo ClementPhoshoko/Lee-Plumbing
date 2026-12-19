@@ -1,10 +1,13 @@
 import {
   Building2,
+  BadgeCheck,
   Droplets,
   Gauge,
   HardHat,
+  House,
   Package,
   Pipette,
+  UsersRound,
   Wrench,
 } from 'lucide-react';
 
@@ -48,10 +51,10 @@ export const serviceLinks = [
 ];
 
 export const primaryLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
-  { label: 'Who We Serve', href: '/sectors' },
-  { label: 'Compliance', href: '/compliance' },
+  { label: 'Home', href: '/', Icon: House },
+  { label: 'About Us', href: '/about', Icon: Building2 },
+  { label: 'Who We Serve', href: '/sectors', Icon: UsersRound },
+  { label: 'Compliance', href: '/compliance', Icon: BadgeCheck },
 ];
 
 export const companyLinks = [

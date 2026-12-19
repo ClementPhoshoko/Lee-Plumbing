@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Droplets, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Droplets, Menu, Phone, Wrench, X } from 'lucide-react';
 import logoUrl from '../../assets/lee_plumbing_logo.png';
 import { primaryLinks, serviceLinks } from '../../data/navigation.js';
 
@@ -125,10 +125,7 @@ export default function SiteHeader() {
     <header className="site-header" ref={headerRef}>
       <div className="utility-bar">
         <div className="utility-bar__inner">
-          <a className="utility-bar__detail utility-bar__phone" href={phoneHref}>
-            <span className="utility-bar__label">Call Lee Plumbing</span>
-            <span>{phoneDisplay}</span>
-          </a>
+          <p className="utility-bar__message">Plumbing, metering &amp; maintenance support</p>
           <a className="utility-bar__quote" href="/contact">
             Request a quote <ArrowRight size={15} aria-hidden="true" />
           </a>
@@ -147,9 +144,12 @@ export default function SiteHeader() {
           <BrandWordmark />
 
           <nav className="desktop-navigation" aria-label="Main navigation">
-            {primaryLinks.slice(0, 2).map(({ label, href }) => (
+            {primaryLinks.slice(0, 2).map(({ label, href, Icon }) => (
               <a className="desktop-navigation__link" href={href} key={href}
-                onMouseEnter={() => setOpenMenu(null)}>{label}</a>
+                onMouseEnter={() => setOpenMenu(null)}>
+                <Icon className="desktop-navigation__icon" size={15} strokeWidth={1.8} aria-hidden="true" />
+                {label}
+              </a>
             ))}
             <button
               className={`desktop-navigation__link desktop-navigation__trigger ${openMenu === 'services' ? 'is-active' : ''}`}
@@ -160,17 +160,24 @@ export default function SiteHeader() {
               onFocus={() => setOpenMenu('services')}
               onClick={() => setOpenMenu('services')}
             >
+              <Wrench className="desktop-navigation__icon" size={15} strokeWidth={1.8} aria-hidden="true" />
               Services <ChevronDown size={15} className={openMenu === 'services' ? 'is-rotated' : ''} aria-hidden="true" />
             </button>
-            {primaryLinks.slice(2).map(({ label, href }) => (
+            {primaryLinks.slice(2).map(({ label, href, Icon }) => (
               <a className="desktop-navigation__link" href={href} key={href}
-                onMouseEnter={() => setOpenMenu(null)}>{label}</a>
+                onMouseEnter={() => setOpenMenu(null)}>
+                <Icon className="desktop-navigation__icon" size={15} strokeWidth={1.8} aria-hidden="true" />
+                {label}
+              </a>
             ))}
           </nav>
 
           <a className="primary-navigation__call" href={phoneHref}>
             <span className="primary-navigation__call-label">Call us</span>
-            <span className="primary-navigation__call-number">{phoneDisplay}</span>
+            <span className="primary-navigation__call-number">
+              <Phone size={16} strokeWidth={2} aria-hidden="true" />
+              {phoneDisplay}
+            </span>
           </a>
 
           <button
