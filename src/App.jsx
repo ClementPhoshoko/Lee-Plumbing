@@ -9,9 +9,8 @@ function App() {
   return (
     <BrowserRouter>
       <div className="app-shell">
-        <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
-        <main className="app-main" id="main-content">
+        <main className="app-main">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/album" element={<AlbumPage />} />
