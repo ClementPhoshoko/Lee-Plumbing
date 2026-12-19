@@ -1,0 +1,320 @@
+/* ==========================================================================
+   LEE PLUMBING — DESIGN TOKENS
+   Brand direction: logo-led blues, bright corporate surfaces, clean UI.
+   Typography: Inter (Google Fonts), a modern screen-first sans-serif.
+   Import this file once from your global stylesheet / app entry point.
+   ========================================================================== */
+
+/* Google Fonts: Inter variable family.
+   If your build uses a strict CSP, load this family via <link> in the HTML head. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. BRAND COLOURS
+     Approximate digital values sampled visually from the supplied logo.
+     Keep the logo artwork itself as the definitive colour reference.
+     ------------------------------------------------------------------------ */
+  --brand-navy-950: #06143B;
+  --brand-navy-900: #081B4B;
+  --brand-navy-800: #0B285F;
+  --brand-navy-700: #103A7A;
+
+  --brand-blue-900: #064A91;
+  --brand-blue-800: #075AA8;
+  --brand-blue-700: #086BBF;
+  --brand-blue-600: #087CCF;
+  --brand-blue-500: #078FD8;
+  --brand-blue-400: #20A8E5;
+  --brand-blue-300: #55C2F0;
+  --brand-blue-200: #9ADCF7;
+  --brand-blue-100: #D8F1FC;
+  --brand-blue-50:  #EFF9FE;
+
+  /* Brand roles: primary = deep navy, secondary = logo blue, tertiary = water blue */
+  --color-primary: var(--brand-navy-900);
+  --color-primary-hover: var(--brand-navy-800);
+  --color-primary-active: var(--brand-navy-950);
+  --color-secondary: var(--brand-blue-700);
+  --color-secondary-hover: var(--brand-blue-800);
+  --color-secondary-active: var(--brand-blue-900);
+  --color-tertiary: var(--brand-blue-400);
+  --color-tertiary-hover: var(--brand-blue-500);
+  --color-tertiary-soft: var(--brand-blue-100);
+
+  /* ------------------------------------------------------------------------
+     2. NEUTRALS
+     ------------------------------------------------------------------------ */
+  --neutral-0: #FFFFFF;
+  --neutral-25: #FCFDFE;
+  --neutral-50: #F7F9FB;
+  --neutral-100: #F0F3F6;
+  --neutral-150: #E8EDF2;
+  --neutral-200: #DCE3EA;
+  --neutral-300: #C7D1DC;
+  --neutral-400: #9AA8B7;
+  --neutral-500: #718096;
+  --neutral-600: #536273;
+  --neutral-700: #39495A;
+  --neutral-800: #263747;
+  --neutral-900: #172635;
+  --neutral-950: #101B27;
+
+  /* ------------------------------------------------------------------------
+     3. SEMANTIC COLOURS
+     ------------------------------------------------------------------------ */
+  --color-background: var(--neutral-0);
+  --color-background-subtle: var(--neutral-50);
+  --color-background-muted: var(--neutral-100);
+  --color-surface: var(--neutral-0);
+  --color-surface-raised: var(--neutral-0);
+  --color-surface-inverted: var(--brand-navy-900);
+
+  --color-text: var(--neutral-900);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-muted: var(--neutral-500);
+  --color-text-inverted: var(--neutral-0);
+  --color-heading: var(--brand-navy-900);
+  --color-link: var(--brand-blue-700);
+  --color-link-hover: var(--brand-blue-900);
+
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-divider: var(--neutral-150);
+  --color-focus-ring: var(--brand-blue-400);
+
+  --color-success: #16834A;
+  --color-success-bg: #EAF7EF;
+  --color-warning: #A86608;
+  --color-warning-bg: #FFF5E3;
+  --color-danger: #C73535;
+  --color-danger-bg: #FDEEEE;
+  --color-info: var(--brand-blue-700);
+  --color-info-bg: var(--brand-blue-50);
+
+  /* ------------------------------------------------------------------------
+     4. TYPOGRAPHY
+     ------------------------------------------------------------------------ */
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Fluid type scale: responsive without oversized template-style headings. */
+  --text-xs: 0.75rem;       /* 12px */
+  --text-sm: 0.875rem;      /* 14px */
+  --text-base: 1rem;        /* 16px */
+  --text-lg: 1.125rem;      /* 18px */
+  --text-xl: 1.25rem;       /* 20px */
+  --text-2xl: 1.5rem;       /* 24px */
+  --text-3xl: 1.875rem;     /* 30px */
+  --text-4xl: clamp(2rem, 3.2vw, 2.75rem);
+  --text-5xl: clamp(2.4rem, 4.5vw, 3.75rem);
+  --text-6xl: clamp(2.8rem, 5.5vw, 4.5rem);
+
+  --line-height-tight: 1.12;
+  --line-height-heading: 1.2;
+  --line-height-snug: 1.35;
+  --line-height-normal: 1.55;
+  --line-height-relaxed: 1.7;
+
+  --letter-spacing-tight: -0.04em;
+  --letter-spacing-heading: -0.03em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.04em;
+  --letter-spacing-caps: 0.09em;
+
+  /* ------------------------------------------------------------------------
+     5. SPACING — 4px base rhythm
+     ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-section: clamp(4rem, 7vw, 7rem);
+  --space-container-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* ------------------------------------------------------------------------
+     6. LAYOUT
+     ------------------------------------------------------------------------ */
+  --container-xs: 36rem;
+  --container-sm: 48rem;
+  --container-md: 64rem;
+  --container-lg: 75rem;
+  --container-xl: 82rem;
+  --container-wide: 90rem;
+  --content-max-width: var(--container-xl);
+  --header-height: 5.25rem;
+  --header-height-mobile: 4.5rem;
+
+  /* ------------------------------------------------------------------------
+     7. CORNERS — restrained, not overly rounded
+     ------------------------------------------------------------------------ */
+  --radius-none: 0;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-pill: 999px;
+
+  /* ------------------------------------------------------------------------
+     8. BORDERS AND SHADOWS
+     Prefer whitespace and alignment over outlining every section/card.
+     ------------------------------------------------------------------------ */
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+  --shadow-xs: 0 1px 2px rgb(8 27 75 / 0.04);
+  --shadow-sm: 0 2px 8px rgb(8 27 75 / 0.06);
+  --shadow-md: 0 8px 24px rgb(8 27 75 / 0.08);
+  --shadow-lg: 0 16px 40px rgb(8 27 75 / 0.12);
+  --shadow-focus: 0 0 0 3px rgb(32 168 229 / 0.24);
+
+  /* ------------------------------------------------------------------------
+     9. COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --button-height-sm: 2.5rem;
+  --button-height-md: 2.875rem;
+  --button-height-lg: 3.25rem;
+  --button-padding-x: 1.25rem;
+  --button-radius: var(--radius-md);
+  --button-font-size: var(--text-sm);
+  --button-font-weight: var(--font-weight-semibold);
+
+  --input-height: 3rem;
+  --input-padding-x: 0.875rem;
+  --input-radius: var(--radius-md);
+  --input-background: var(--color-surface);
+  --input-border: var(--color-border-strong);
+  --input-text: var(--color-text);
+  --input-placeholder: var(--color-text-muted);
+
+  --card-background: var(--color-surface);
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-6);
+  --card-shadow: var(--shadow-sm);
+
+  --nav-text: var(--brand-navy-900);
+  --nav-text-hover: var(--brand-blue-700);
+  --nav-active: var(--brand-blue-700);
+  --footer-background: var(--brand-navy-950);
+  --footer-text: #DCE8F5;
+
+  /* ------------------------------------------------------------------------
+     10. MOTION
+     ------------------------------------------------------------------------ */
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-slow: 360ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1.15);
+
+  /* ------------------------------------------------------------------------
+     11. LAYERING
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* Base defaults — import tokens.css globally. */
+html {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: var(--line-height-heading);
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Useful layout utility. */
+.container {
+  width: min(calc(100% - (2 * var(--space-container-gutter))), var(--content-max-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--muted {
+  background: var(--color-background-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
