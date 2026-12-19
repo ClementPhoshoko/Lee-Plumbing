@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Check, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import sectorImage from '../assets/who_we_serve.jpeg';
 import heroImage from '../assets/home_hero_section_image.jpeg';
 import { businessPhone } from '../data/contact.js';
@@ -92,6 +93,11 @@ export default function HomePage() {
                 </a>
               </article>
             ))}
+          </div>
+          <div className="home-services__album-link">
+            <Link className="text-link" to="/album">
+              View album <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
