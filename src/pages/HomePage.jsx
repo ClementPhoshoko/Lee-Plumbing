@@ -1,11 +1,108 @@
-import React from 'react';
-import { ArrowRight, Check, Phone } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check, Phone, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import sectorImage from '../assets/who_we_serve.jpeg';
 import heroImage from '../assets/home_hero_section_image.jpeg';
 import { businessPhone } from '../data/contact.js';
 import { clientGroups } from '../data/sectors.js';
 import { serviceLinks } from '../data/services.js';
+import { customerReviews } from '../data/reviews.js';
+
+function HomeReviews() {
+  const [visibleCount, setVisibleCount] = useState(4);
+  const [hasPrevious, setHasPrevious] = useState(false);
+  const [hasNext, setHasNext] = useState(true);
+  const reviewsTrackRef = useRef(null);
+  const moreReviewsRef = useRef(null);
+
+  useEffect(() => {
+    const track = reviewsTrackRef.current;
+    const sentinel = moreReviewsRef.current;
+    if (!track || !sentinel || visibleCount >= customerReviews.length || !('IntersectionObserver' in window)) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisibleCount((current) => Math.min(current + 3, customerReviews.length));
+      }
+    }, { root: track, rootMargin: '0px 0px 0px 0px' });
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [visibleCount]);
+
+  useEffect(() => {
+    const track = reviewsTrackRef.current;
+    if (!track) return undefined;
+
+    function updateControls() {
+      const maxScrollLeft = track.scrollWidth - track.clientWidth;
+      setHasPrevious(track.scrollLeft > 2);
+      setHasNext(visibleCount < customerReviews.length || track.scrollLeft < maxScrollLeft - 2);
+    }
+
+    updateControls();
+    track.addEventListener('scroll', updateControls, { passive: true });
+    window.addEventListener('resize', updateControls);
+    const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(updateControls) : null;
+    resizeObserver?.observe(track);
+
+    return () => {
+      track.removeEventListener('scroll', updateControls);
+      window.removeEventListener('resize', updateControls);
+      resizeObserver?.disconnect();
+    };
+  }, [visibleCount]);
+
+  function scrollReviews(direction) {
+    const track = reviewsTrackRef.current;
+    if (!track) return;
+
+    if (direction > 0 && !('IntersectionObserver' in window) && visibleCount < customerReviews.length) {
+      setVisibleCount((current) => Math.min(current + 3, customerReviews.length));
+    }
+
+    track.scrollBy({
+      left: direction * track.clientWidth * 0.85,
+      behavior: 'smooth',
+    });
+  }
+
+  return (
+    <section className="home-reviews section" aria-labelledby="home-reviews-title">
+      <div className="container">
+        <div className="home-section-heading home-reviews__heading">
+          <div>
+            <p className="home-eyebrow home-eyebrow--light">Customer feedback</p>
+            <h2 id="home-reviews-title">Good service starts with listening.</h2>
+          </div>
+          <div className="home-reviews__controls" role="group" aria-label="Review navigation">
+            <button type="button" onClick={() => scrollReviews(-1)} disabled={!hasPrevious} aria-label="Previous reviews" aria-controls="home-reviews-list">
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => scrollReviews(1)} disabled={!hasNext} aria-label="Next reviews" aria-controls="home-reviews-list">
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div className="home-reviews__grid" id="home-reviews-list" ref={reviewsTrackRef} role="region" aria-label="Customer reviews" tabIndex={0}>
+          {customerReviews.slice(0, visibleCount).map(({ quote, name, rating }) => (
+            <figure className="home-review" key={name}>
+              <span className="home-review__sample">Sample</span>
+              <div className="home-review__rating" role="img" aria-label={`${rating} out of 5 stars`}>
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Star key={index} size={16} fill={index < rating ? 'currentColor' : 'none'} aria-hidden="true" />
+                ))}
+              </div>
+              <blockquote>&ldquo;{quote}&rdquo;</blockquote>
+              <figcaption>{name}</figcaption>
+            </figure>
+          ))}
+          {visibleCount < customerReviews.length && <span className="home-reviews__sentinel" ref={moreReviewsRef} aria-hidden="true" />}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function BrushDivider() {
   return (
@@ -148,6 +245,8 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      <HomeReviews />
 
       <section className="home-contact section" aria-labelledby="home-contact-title">
         <div className="home-contact__inner container">
