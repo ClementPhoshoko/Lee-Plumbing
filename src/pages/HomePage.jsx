@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Phone, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import sectorImage from '../assets/who_we_serve.jpeg';
 import heroImage from '../assets/home_hero_section_image.jpeg';
+import contactAvatar from '../assets/avatar_worker.png';
 import { businessPhone } from '../data/contact.js';
 import { clientGroups } from '../data/sectors.js';
 import { serviceLinks } from '../data/services.js';
@@ -280,7 +281,10 @@ export default function HomePage() {
 
       <section className="home-contact home-brush-section section" aria-labelledby="home-contact-title">
         <div className="home-contact__inner container" data-scroll-reveal>
-          <div>
+          <figure className="home-contact__avatar">
+            <img src={contactAvatar} alt="Illustration of a plumbing professional in protective work gear" loading="lazy" />
+          </figure>
+          <div className="home-contact__copy">
             <p className="home-eyebrow home-eyebrow--light">Start a conversation</p>
             <h2 id="home-contact-title">Have a plumbing, metering or maintenance requirement?</h2>
             <p>Contact Lee Plumbing to discuss your requirements and request a quotation.</p>
