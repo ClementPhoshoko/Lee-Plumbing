@@ -88,7 +88,7 @@ function HomeReviews() {
 
     track.scrollBy({
       left: direction * track.clientWidth * 0.85,
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
   }
 
@@ -100,7 +100,7 @@ function HomeReviews() {
             <p className="home-eyebrow home-eyebrow--light">Customer feedback</p>
             <h2 id="home-reviews-title">Good service starts with listening.</h2>
           </div>
-          <div className="home-reviews__controls" role="group" aria-label="Review navigation">
+          <div className="home-reviews__controls home-reviews__controls--desktop" role="group" aria-label="Review navigation">
             <button type="button" onClick={() => scrollReviews(-1)} disabled={!hasPrevious} aria-label="Previous reviews" aria-controls="home-reviews-list">
               <ArrowLeft size={18} aria-hidden="true" />
             </button>
@@ -123,6 +123,14 @@ function HomeReviews() {
             </figure>
           ))}
           {visibleCount < customerReviews.length && <span className="home-reviews__sentinel" ref={moreReviewsRef} aria-hidden="true" />}
+        </div>
+        <div className="home-reviews__controls home-reviews__controls--mobile" role="group" aria-label="Review navigation">
+          <button type="button" onClick={() => scrollReviews(-1)} disabled={!hasPrevious} aria-label="Previous reviews" aria-controls="home-reviews-list">
+            <ArrowLeft size={18} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => scrollReviews(1)} disabled={!hasNext} aria-label="Next reviews" aria-controls="home-reviews-list">
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
         </div>
       </div>
       <BrushDivider fill="var(--color-background-muted)" />
