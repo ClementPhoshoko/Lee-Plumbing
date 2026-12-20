@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { ArrowRight, Eye, MessageCircle, PackageCheck, ShieldCheck, Target, Users } from 'lucide-react';
 import meterImage from '../assets/who_we_serve.jpeg';
 import pipeworkImage from '../assets/services/1000423648.jpg';
@@ -42,15 +42,41 @@ function AboutBrushDivider({ fill = 'var(--color-background)' }) {
   );
 }
 
+function useAboutScrollReveal() {
+  useLayoutEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const elements = document.querySelectorAll('.about-page [data-scroll-reveal]');
+    if (!elements.length) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+
+    document.documentElement.classList.add('about-motion-ready');
+    elements.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('about-motion-ready');
+      elements.forEach((element) => element.classList.remove('is-visible'));
+    };
+  }, []);
+}
+
 export default function AboutPage() {
+  useAboutScrollReveal();
+
   return (
     <div className="about-page">
       <section className="about-intro section" aria-labelledby="about-who-title">
         <div className="about-intro__inner container">
-          <figure className="about-intro__image">
-            <img src={meterImage} alt="A technician inspecting pipework and a water meter" loading="lazy" />
+          <figure className="about-intro__image" data-scroll-reveal="left">
+            <img src={meterImage} alt="A technician inspecting pipework and a water meter" fetchPriority="high" />
           </figure>
-          <div className="about-intro__copy">
+          <div className="about-intro__copy" data-scroll-reveal="right">
             <p className="about-eyebrow about-eyebrow--dark">Company overview</p>
             <h1 id="about-who-title">Who We Are</h1>
             <p>
@@ -70,14 +96,14 @@ export default function AboutPage() {
 
       <section className="about-purpose about-brush-section section" aria-label="Our mission and vision">
         <div className="about-purpose__grid container">
-          <article className="purpose-card">
+          <article className="purpose-card" data-scroll-reveal="left">
             <Target className="purpose-card__icon" size={38} strokeWidth={1.7} aria-hidden="true" />
             <div>
               <h2>Our Mission</h2>
               <p>To provide dependable supply and maintenance solutions that respond to client requirements, uphold professional standards and build long-term working relationships.</p>
             </div>
           </article>
-          <article className="purpose-card">
+          <article className="purpose-card" data-scroll-reveal="right">
             <Eye className="purpose-card__icon" size={38} strokeWidth={1.7} aria-hidden="true" />
             <div>
               <h2>Our Vision</h2>
@@ -90,7 +116,7 @@ export default function AboutPage() {
 
       <section className="about-values about-brush-section section" aria-labelledby="about-values-title">
         <div className="container">
-          <div className="about-values__heading">
+          <div className="about-values__heading" data-scroll-reveal>
             <span className="about-values__accent" aria-hidden="true" />
             <p className="about-eyebrow about-eyebrow--dark">How we work</p>
             <h2 id="about-values-title">Our Approach &amp; Values</h2>
@@ -98,7 +124,7 @@ export default function AboutPage() {
           </div>
           <div className="about-values__grid">
             {values.map(({ title, description, Icon }) => (
-              <article className="value-card" key={title}>
+              <article className="value-card" key={title} data-scroll-reveal>
                 <Icon className="value-card__icon" size={30} strokeWidth={1.8} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{description}</p>
@@ -111,12 +137,12 @@ export default function AboutPage() {
 
       <section className="about-cta about-brush-section section" aria-labelledby="about-cta-title">
         <div className="about-cta__inner container">
-          <img className="about-cta__image" src={pipeworkImage} alt="Plumbing pipework installation" loading="lazy" />
-          <div className="about-cta__copy">
+          <img className="about-cta__image" data-scroll-reveal="left" src={pipeworkImage} alt="Plumbing pipework installation" loading="lazy" />
+          <div className="about-cta__copy" data-scroll-reveal="right">
             <h2 id="about-cta-title">Let’s work together.</h2>
             <p>Have a plumbing, water metering or maintenance requirement? Speak to Lee Plumbing about your needs.</p>
           </div>
-          <a className="button button--light about-cta__button" href="/contact">
+          <a className="button button--light about-cta__button" data-scroll-reveal href="/contact">
             Contact Us <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
