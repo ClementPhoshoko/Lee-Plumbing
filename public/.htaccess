@@ -1,0 +1,13 @@
+Options -MultiViews
+RewriteEngine On
+
+# Redirect HTTP and www URLs to the chosen HTTPS apex-domain version.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.leeplumbing\.co\.za$ [NC]
+RewriteRule ^ https://leeplumbing.co.za%{REQUEST_URI} [R=301,L,NE]
+
+# Serve real files directly and route React pages to the Vite app shell.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]

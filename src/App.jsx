@@ -5,6 +5,8 @@ import SiteHeader from './components/layout/SiteHeader.jsx';
 import AlbumPage from './pages/AlbumPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import HomePage from './pages/HomePage.jsx';
+import ServicePage from './pages/ServicePage.jsx';
+import ServicesPage from './pages/ServicesPage.jsx';
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/album" element={<AlbumPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:serviceSlug" element={<ServicePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

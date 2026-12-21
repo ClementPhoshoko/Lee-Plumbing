@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { albumImages } from '../data/album.js';
+import PageMetadata from '../components/seo/PageMetadata.jsx';
 
 export default function AlbumPage() {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -61,6 +62,11 @@ export default function AlbumPage() {
 
   return (
     <div className="album-page section">
+      <PageMetadata
+        title="Plumbing & Water Metering Project Gallery | Lee Plumbing"
+        description="View plumbing, water-metering and related site-work photos from the Lee Plumbing project gallery."
+        path="/album"
+      />
       <div className="album-page__inner container">
         <h1 className="album-page__title">Project Gallery</h1>
         <div className="album-grid">

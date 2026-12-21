@@ -8,6 +8,7 @@ import { businessPhone } from '../data/contact.js';
 import { clientGroups } from '../data/sectors.js';
 import { serviceLinks } from '../data/services.js';
 import { customerReviews } from '../data/reviews.js';
+import PageMetadata from '../components/seo/PageMetadata.jsx';
 
 function useHomeScrollMotion() {
   useLayoutEffect(() => {
@@ -165,6 +166,11 @@ export default function HomePage() {
 
   return (
     <div className="home-page">
+      <PageMetadata
+        title="Lee Plumbing | Plumbing, Water Metering & Maintenance"
+        description="Lee Plumbing provides plumbing maintenance and repairs, water-meter maintenance, pipe and fittings supply, facility maintenance, construction support and general procurement."
+        path="/"
+      />
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero__content container">
           <div className="home-hero__copy" data-scroll-reveal="left">

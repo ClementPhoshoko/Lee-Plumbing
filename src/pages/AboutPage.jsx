@@ -2,6 +2,7 @@ import React, { useLayoutEffect } from 'react';
 import { ArrowRight, Eye, MessageCircle, PackageCheck, ShieldCheck, Target, Users } from 'lucide-react';
 import meterImage from '../assets/who_we_serve.jpeg';
 import pipeworkImage from '../assets/services/1000423648.jpg';
+import PageMetadata from '../components/seo/PageMetadata.jsx';
 import './AboutPage.css';
 
 const companyFacts = [
@@ -71,6 +72,11 @@ export default function AboutPage() {
 
   return (
     <div className="about-page">
+      <PageMetadata
+        title="About Lee Plumbing | Netshivhazwaulu EO Holdings"
+        description="Learn about Lee Plumbing, the trading name of Netshivhazwaulu EO Holdings (Pty) Ltd, its background, mission, vision and service principles."
+        path="/about"
+      />
       <section className="about-intro section" aria-labelledby="about-who-title">
         <div className="about-intro__inner container">
           <figure className="about-intro__image" data-scroll-reveal="left">
