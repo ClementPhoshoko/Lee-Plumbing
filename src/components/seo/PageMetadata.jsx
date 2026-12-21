@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 const siteUrl = 'https://leeplumbing.co.za';
+const searchIndexingEnabled = false;
 
 function updateMeta(attribute, key, content) {
   const selector = `meta[${attribute}="${key}"]`;
@@ -18,7 +19,7 @@ export default function PageMetadata({ title, description, path, noindex = false
     const canonicalUrl = new URL(path, siteUrl).toString();
     document.title = title;
     updateMeta('name', 'description', description);
-    updateMeta('name', 'robots', noindex ? 'noindex,follow' : 'index,follow');
+    updateMeta('name', 'robots', noindex || !searchIndexingEnabled ? 'noindex,follow' : 'index,follow');
     updateMeta('property', 'og:type', 'website');
     updateMeta('property', 'og:site_name', 'Lee Plumbing');
     updateMeta('property', 'og:title', title);
