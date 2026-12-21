@@ -6,7 +6,7 @@ import PageMetadata from '../components/seo/PageMetadata.jsx';
 import './AboutPage.css';
 
 const companyFacts = [
-  { label: 'Established', value: '2018' },
+  { label: 'Established', value: '2018', emphasis: true },
   { label: 'Business', value: 'South African supplier and service provider' },
   { label: 'Trading name', value: 'Lee Plumbing' },
 ];
@@ -89,8 +89,8 @@ export default function AboutPage() {
               Lee Plumbing is the trading name of Netshivhazwaulu EO Holdings (Pty) Ltd, a South African company registered in 2018. We provide plumbing maintenance, water metering maintenance, pipe and fittings supply, building and facility maintenance, construction support and general procurement services.
             </p>
             <dl className="about-facts">
-              {companyFacts.map(({ label, value }) => (
-                <div className="about-facts__item" key={label}>
+              {companyFacts.map(({ label, value, emphasis }) => (
+                <div className={`about-facts__item${emphasis ? ' about-facts__item--emphasis' : ''}`} key={label}>
                   <dt>{label}</dt>
                   <dd>{value}</dd>
                 </div>
