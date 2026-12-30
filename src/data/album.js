@@ -1,6 +1,5 @@
 import image1 from '../assets/services/1000423625.jpg';
 import image2 from '../assets/services/1000423626.jpg';
-import image3 from '../assets/services/1000423631.jpg';
 import image4 from '../assets/services/1000423635.jpg';
 import image5 from '../assets/services/1000423638.jpg';
 import image6 from '../assets/services/1000423641.jpg';
@@ -15,6 +14,11 @@ import image14 from '../assets/services/1000433032.jpg';
 import image15 from '../assets/services/1000433040.jpg';
 import image16 from '../assets/services/1000433041.jpg';
 import image17 from '../assets/services/1000433044.jpg';
+import accessibleBathroomImage from '../assets/services/1000449030.jpg';
+import undergroundDrainageImage from '../assets/services/1000449012.jpg';
+import accessibleToiletImage from '../assets/services/1000449003.jpg';
+import overheadDrainageImage from '../assets/services/1000448999.jpg';
+import externalDrainageImage from '../assets/services/1000033033.jpg';
 import bathTubImage from '../assets/services/bath_tubs.jpg';
 import drainageImage from '../assets/services/drainage.jpg';
 import drainagePipesImage from '../assets/services/drainage_pipes.jpg';
@@ -24,9 +28,13 @@ import showersImage from '../assets/services/showers.jpg';
 import toiletsImage from '../assets/services/toilets.jpg';
 
 export const albumImages = [
+  { src: accessibleBathroomImage, title: 'Accessible bathroom fixtures and support rails', alt: 'Accessible bathroom with a toilet, basin, and stainless-steel support rails' },
+  { src: undergroundDrainageImage, title: 'Underground drainage pipework', alt: 'Drainage pipes and a junction laid in an open ground trench' },
+  { src: accessibleToiletImage, title: 'Accessible toilet and basin installation', alt: 'Accessible bathroom with a toilet, wall-mounted basin, and support rails' },
+  { src: overheadDrainageImage, title: 'Above-ground drainage pipework', alt: 'Large drainage pipes and copper pipework fixed beneath a ceiling' },
+  { src: externalDrainageImage, title: 'External drainage pipe connections', alt: 'External drainage pipes connected beside a brick building and ground trench' },
   { src: image1, title: 'Shower channel drain installation', alt: 'A linear shower drain and pipe connection during installation' },
   { src: image2, title: 'Bathroom fixture installation', alt: 'A toilet and plumbing fixtures in a tiled bathroom' },
-  { src: image3, title: 'Shower drainage installation', alt: 'A linear floor drain with connected pipework' },
   { src: image4, title: 'Pipe and drain connections', alt: 'Pipe connections and fittings at a brick wall' },
   { src: image5, title: 'Concealed cistern pipework', alt: 'A concealed cistern and copper pipework before wall finishing' },
   { src: image6, title: 'Bathroom pipe installation', alt: 'Concealed cistern pipework fitted into a brick wall' },
