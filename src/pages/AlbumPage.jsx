@@ -13,10 +13,6 @@ export default function AlbumPage() {
   const loadMoreRef = useRef(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
     function handleScroll() {
       setHasScrolled(true);
     }

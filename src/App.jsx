@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import SiteFooter from './components/layout/SiteFooter.jsx';
 import SiteHeader from './components/layout/SiteHeader.jsx';
+import RouteScrollManager from './components/layout/RouteScrollManager.jsx';
 import AlbumPage from './pages/AlbumPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import CompliancePage from './pages/CompliancePage.jsx';
@@ -14,6 +15,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className="app-shell">
+        <RouteScrollManager />
         <SiteHeader />
         <main className="app-main">
           <Routes>

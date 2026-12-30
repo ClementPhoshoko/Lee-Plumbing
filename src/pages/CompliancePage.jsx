@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import PageMetadata from '../components/seo/PageMetadata.jsx';
 import './CompliancePage.css';
@@ -18,7 +18,35 @@ const pirbCategories = [
   'Hot Water',
 ];
 
+function useComplianceScrollReveal() {
+  useLayoutEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const elements = document.querySelectorAll('.compliance-page [data-scroll-reveal]');
+    if (!elements.length) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+
+    document.documentElement.classList.add('compliance-motion-ready');
+    elements.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('compliance-motion-ready');
+      elements.forEach((element) => element.classList.remove('is-visible'));
+    };
+  }, []);
+}
+
 export default function CompliancePage() {
+  useComplianceScrollReveal();
+
   return (
     <div className="compliance-page section">
       <PageMetadata
@@ -27,7 +55,7 @@ export default function CompliancePage() {
         path="/compliance"
       />
       <div className="container">
-        <header className="compliance-page__heading">
+        <header className="compliance-page__heading" data-scroll-reveal>
           <p className="compliance-page__eyebrow">Company information</p>
           <h1>Compliance &amp; Registration</h1>
           <p>
@@ -36,7 +64,7 @@ export default function CompliancePage() {
           </p>
         </header>
 
-        <section className="compliance-page__section" aria-labelledby="compliance-company-title">
+        <section className="compliance-page__section" data-scroll-reveal aria-labelledby="compliance-company-title">
           <h2 id="compliance-company-title">Company registrations</h2>
           <dl className="compliance-page__facts">
             {companyRecords.map(({ label, value }) => (
@@ -48,7 +76,7 @@ export default function CompliancePage() {
           </dl>
         </section>
 
-        <section className="compliance-page__section" aria-labelledby="compliance-pirb-title">
+        <section className="compliance-page__section" data-scroll-reveal aria-labelledby="compliance-pirb-title">
           <div className="compliance-page__section-heading">
             <div>
               <p className="compliance-page__eyebrow">Plumbing industry registration</p>
@@ -70,7 +98,7 @@ export default function CompliancePage() {
           </p>
         </section>
 
-        <section className="compliance-page__section" aria-labelledby="compliance-csd-title">
+        <section className="compliance-page__section" data-scroll-reveal aria-labelledby="compliance-csd-title">
           <p className="compliance-page__eyebrow">Supplier information</p>
           <h2 id="compliance-csd-title">Central Supplier Database (CSD)</h2>
           <p>
