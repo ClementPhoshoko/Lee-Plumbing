@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Droplets, Menu, Phone, Wrench, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logoUrl from '../../assets/lee_plumbing_logo.png';
-import { businessEmail, businessPhone } from '../../data/contact.js';
+import WhatsAppIcon from '../icons/WhatsAppIcon.jsx';
+import { businessEmail, businessPhone, businessWhatsapp } from '../../data/contact.js';
 import { primaryLinks, serviceLinks } from '../../data/navigation.js';
 
 const { display: phoneDisplay, href: phoneHref } = businessPhone;
@@ -48,6 +49,9 @@ function MegaMenu({ onClose }) {
           <Droplets className="mega-menu__contact-icon" size={22} strokeWidth={1.7} aria-hidden="true" />
           <span className="mega-menu__eyebrow">Talk through your requirements</span>
           <a className="mega-menu__phone" href={phoneHref}>{phoneDisplay}</a>
+          <a className="mega-menu__whatsapp" href={businessWhatsapp.href} target="_blank" rel="noreferrer">
+            <WhatsAppIcon size={17} /> {businessWhatsapp.display}
+          </a>
           <Link className="button button--primary" to="/contact" onClick={onClose}>
             Request a quote <ArrowRight size={16} aria-hidden="true" />
           </Link>
@@ -86,7 +90,14 @@ function MobileNavigation({ expanded, onToggleServices, onClose }) {
       </nav>
       <div className="mobile-navigation__contact">
         <span>Speak with Lee Plumbing</span>
-        <a className="mobile-navigation__phone" href={phoneHref}>{phoneDisplay}</a>
+        <a className="mobile-navigation__phone" href={phoneHref}>
+          <Phone size={18} strokeWidth={2} aria-hidden="true" />
+          <span>{phoneDisplay}</span>
+        </a>
+        <a className="mobile-navigation__whatsapp" href={businessWhatsapp.href} target="_blank" rel="noreferrer">
+          <WhatsAppIcon size={18} />
+          <span>{businessWhatsapp.display}</span>
+        </a>
         <Link className="button button--primary" to="/contact" onClick={onClose}>
           Request a quote <ArrowRight size={16} aria-hidden="true" />
         </Link>
@@ -172,12 +183,17 @@ export default function SiteHeader() {
             ))}
           </nav>
 
-          <a className="primary-navigation__call" href={phoneHref}>
-            <span className="primary-navigation__call-number">
+          <div className="primary-navigation__contact" role="group" aria-label="Phone and WhatsApp">
+            <a className="primary-navigation__contact-link" href={phoneHref} aria-label={`Call ${phoneDisplay}`}>
               <Phone size={16} strokeWidth={2} aria-hidden="true" />
-              {phoneDisplay}
-            </span>
-          </a>
+              <span>{phoneDisplay}</span>
+            </a>
+            <span className="primary-navigation__contact-separator" aria-hidden="true">|</span>
+            <a className="primary-navigation__contact-link" href={businessWhatsapp.href} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${businessWhatsapp.display}`}>
+              <WhatsAppIcon size={16} />
+              <span>{businessWhatsapp.display}</span>
+            </a>
+          </div>
 
           <button
             className="mobile-menu-toggle"

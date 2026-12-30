@@ -63,6 +63,8 @@ accreditation or performance claim.
 
   Telephone                           076 405 8798
 
+  WhatsApp                            075 478 4322
+
   Email                               info@leeplumbing.co.za
 
   CIPC registration number            2018/534221/07
@@ -76,9 +78,9 @@ accreditation or performance claim.
 
 **Website contact actions** - Telephone link: `tel:0764058798` - Email
 link: `mailto:info@leeplumbing.co.za` - Display the address
-as supplied. Add a map only after confirming the exact map
-pin/location. - A WhatsApp contact link may be added only after
-confirming that the number is WhatsApp-enabled.
+as supplied. - WhatsApp: 075 478 4322, linked to
+`https://wa.me/27754784322`. - Add a map only after confirming the exact
+map pin/location.
 
 ------------------------------------------------------------------------
 
@@ -286,6 +288,8 @@ authorised practitioner.
 
   Telephone                           076 405 8798
 
+  WhatsApp                            075 478 4322
+
   Email                               info@leeplumbing.co.za
   -------------------------------------------------------------------------
 
@@ -414,7 +418,7 @@ confidential supporting documents publicly without authorisation.
 
 ### Contact page
 
-Include: - Telephone: 076 405 8798 - Email:
+Include: - Telephone: 076 405 8798 - WhatsApp: 075 478 4322 - Email:
 info@leeplumbing.co.za - Address: 02 Ramokgopa,
 Atteridgeville, Gauteng, 0008, South Africa - A short enquiry form with
 name, organisation (optional), email/phone, service required and
@@ -571,7 +575,6 @@ these details before publishing if they are needed:
 
 -   Preferred logo file (high-resolution PNG/SVG) and any official brand
     colours.
--   Confirmation that the telephone number is WhatsApp-enabled.
 -   Exact map pin / coordinates and any preferred service-area
     boundaries.
 -   Business opening hours and emergency/after-hours availability.

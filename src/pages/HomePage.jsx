@@ -1,10 +1,11 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Phone, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.jsx';
 import sectorImage from '../assets/who_we_serve.jpeg';
 import heroImage from '../assets/home_hero_section_image.jpeg';
 import contactAvatar from '../assets/avatar_worker.png';
-import { businessPhone } from '../data/contact.js';
+import { businessPhone, businessWhatsapp } from '../data/contact.js';
 import { clientGroups } from '../data/sectors.js';
 import { serviceLinks } from '../data/services.js';
 import { customerReviews } from '../data/reviews.js';
@@ -327,6 +328,9 @@ export default function HomePage() {
             </Link>
             <a className="home-contact__phone" href={businessPhone.href}>
               <Phone size={17} aria-hidden="true" /> {businessPhone.display}
+            </a>
+            <a className="home-contact__whatsapp" href={businessWhatsapp.href} target="_blank" rel="noreferrer">
+              <WhatsAppIcon size={17} /> {businessWhatsapp.display}
             </a>
           </div>
         </div>

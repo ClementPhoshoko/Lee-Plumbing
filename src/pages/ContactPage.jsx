@@ -1,9 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.jsx';
 import PageMetadata from '../components/seo/PageMetadata.jsx';
 import CustomSelectField from '../components/forms/CustomSelectField.jsx';
 import FormField from '../components/forms/FormField.jsx';
-import { businessAddress, businessEmail, businessPhone } from '../data/contact.js';
+import { businessAddress, businessEmail, businessPhone, businessWhatsapp } from '../data/contact.js';
 import { serviceLinks } from '../data/services.js';
 import meterImage from '../assets/services/meters.jpg';
 import './ContactPage.css';
@@ -113,6 +114,10 @@ export default function ContactPage() {
               <a href={businessPhone.href}>
                 <Phone size={19} aria-hidden="true" />
                 <span><strong>Call us</strong><span>{businessPhone.display}</span></span>
+              </a>
+              <a href={businessWhatsapp.href} target="_blank" rel="noreferrer">
+                <WhatsAppIcon size={19} />
+                <span><strong>WhatsApp</strong><span>{businessWhatsapp.display}</span></span>
               </a>
               <a href={`mailto:${businessEmail}`}>
                 <Mail size={19} aria-hidden="true" />

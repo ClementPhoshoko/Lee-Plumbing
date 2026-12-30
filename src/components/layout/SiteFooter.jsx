@@ -2,7 +2,8 @@ import React from 'react';
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logoUrl from '../../assets/lee_plumbing_logo_light.png';
-import { businessAddress, businessEmail, businessPhone } from '../../data/contact.js';
+import WhatsAppIcon from '../icons/WhatsAppIcon.jsx';
+import { businessAddress, businessEmail, businessPhone, businessWhatsapp } from '../../data/contact.js';
 import { companyLinks, serviceLinks } from '../../data/navigation.js';
 
 export default function SiteFooter() {
@@ -37,6 +38,9 @@ export default function SiteFooter() {
           <h2>Get in touch</h2>
           <a className="site-footer__contact-item" href={businessPhone.href}>
             <Phone size={17} aria-hidden="true" /><span>{businessPhone.display}</span>
+          </a>
+          <a className="site-footer__contact-item" href={businessWhatsapp.href} target="_blank" rel="noreferrer">
+            <WhatsAppIcon size={17} /><span>{businessWhatsapp.display}</span>
           </a>
           <a className="site-footer__contact-item" href={`mailto:${businessEmail}`}>
             <Mail size={17} aria-hidden="true" /><span>{businessEmail}</span>
