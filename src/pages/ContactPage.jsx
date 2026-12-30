@@ -1,0 +1,144 @@
+import React, { useRef, useState } from 'react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import PageMetadata from '../components/seo/PageMetadata.jsx';
+import CustomSelectField from '../components/forms/CustomSelectField.jsx';
+import FormField from '../components/forms/FormField.jsx';
+import { businessAddress, businessEmail, businessPhone } from '../data/contact.js';
+import { serviceLinks } from '../data/services.js';
+import meterImage from '../assets/services/meters.jpg';
+import './ContactPage.css';
+
+const serviceOptions = [
+  ...serviceLinks.map(({ label }) => ({ label, value: label })),
+  { label: 'Not sure yet', value: 'Not sure yet' },
+];
+
+function ContactForm() {
+  const [service, setService] = useState('');
+  const [serviceError, setServiceError] = useState(false);
+  const serviceFieldRef = useRef(null);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    if (!service) {
+      setServiceError(true);
+      serviceFieldRef.current?.focus();
+      return;
+    }
+    const values = new FormData(form);
+    const subject = `Website enquiry${service ? ` — ${service}` : ''}`;
+    const body = [
+      `Name: ${values.get('name')}`,
+      `Organisation: ${values.get('organisation') || 'Not provided'}`,
+      `Email: ${values.get('email')}`,
+      `Phone: ${values.get('phone') || 'Not provided'}`,
+      `Service: ${service}`,
+      '',
+      'Enquiry:',
+      values.get('message'),
+    ].join('\n');
+
+    window.location.href = `mailto:${businessEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  return (
+    <form className="contact-form" onSubmit={handleSubmit}>
+      <div className="contact-form__fields">
+        <FormField id="contact-name" label="Your name">
+          <input autoComplete="name" id="contact-name" name="name" required />
+        </FormField>
+        <FormField id="contact-organisation" label="Organisation (optional)">
+          <input autoComplete="organization" id="contact-organisation" name="organisation" />
+        </FormField>
+        <FormField id="contact-email" label="Email address">
+          <input autoComplete="email" id="contact-email" name="email" type="email" required />
+        </FormField>
+        <FormField id="contact-phone" label="Phone number (optional)">
+          <input autoComplete="tel" id="contact-phone" name="phone" type="tel" />
+        </FormField>
+        <CustomSelectField
+          ref={serviceFieldRef}
+          id="contact-service"
+          label="What do you need help with?"
+          className="contact-form__field--wide"
+          name="service"
+          options={serviceOptions}
+          placeholder="Select a service"
+          value={service}
+          error={serviceError}
+          onChange={(value) => {
+            setService(value);
+            setServiceError(false);
+          }}
+        />
+        <FormField id="contact-message" label="Tell us a little about your requirements" className="contact-form__field--wide">
+          <textarea id="contact-message" name="message" rows="5" minLength="10" maxLength="2000" required />
+        </FormField>
+      </div>
+      <div className="contact-form__submit-row">
+        <button className="button button--primary" type="submit">
+          Continue to email <ArrowRight size={17} aria-hidden="true" />
+        </button>
+        <p>Your email app will open with the enquiry ready for you to review and send.</p>
+      </div>
+      <p className="contact-form__privacy">
+        We’ll use these details to respond to your enquiry. Please don’t include passwords, banking details or identity documents.
+      </p>
+    </form>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <div className="contact-page section">
+      <PageMetadata
+        title="Contact Lee Plumbing | Request a Quote"
+        description="Contact Lee Plumbing for plumbing maintenance, water metering, materials supply and project enquiries."
+        path="/contact"
+      />
+      <div className="container">
+        <header className="contact-page__heading">
+          <p className="contact-page__eyebrow">Contact Lee Plumbing</p>
+          <h1>Tell us what you need.</h1>
+          <p>Share a few details about your plumbing, metering, maintenance or supply requirement and we’ll get back to you.</p>
+        </header>
+
+        <div className="contact-page__layout">
+          <section className="contact-page__information" aria-labelledby="contact-information-title">
+            <h2 id="contact-information-title">Talk to our team</h2>
+            <p>Call or email directly, or send an enquiry using the form.</p>
+            <address className="contact-page__methods">
+              <a href={businessPhone.href}>
+                <Phone size={19} aria-hidden="true" />
+                <span><strong>Call us</strong><span>{businessPhone.display}</span></span>
+              </a>
+              <a href={`mailto:${businessEmail}`}>
+                <Mail size={19} aria-hidden="true" />
+                <span><strong>Email us</strong><span>{businessEmail}</span></span>
+              </a>
+              <div>
+                <MapPin size={19} aria-hidden="true" />
+                <span><strong>Business address</strong><span>{businessAddress}</span></span>
+              </div>
+            </address>
+            <figure className="contact-page__image">
+              <img src={meterImage} alt="Water meters and pipe connections" loading="lazy" />
+              <figcaption>Plumbing and water-metering enquiries welcome.</figcaption>
+            </figure>
+          </section>
+
+          <section className="contact-page__form-section" aria-labelledby="contact-form-title">
+            <div className="contact-page__form-heading">
+              <p className="contact-page__eyebrow">Request a quote</p>
+              <h2 id="contact-form-title">Send an enquiry</h2>
+              <p>Fields marked as required help us understand and respond to your request.</p>
+            </div>
+            <ContactForm />
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}
