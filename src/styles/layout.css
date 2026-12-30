@@ -400,7 +400,7 @@
 .home-contact__whatsapp svg { color: var(--brand-blue-700); }
 
 .album-page { padding-top: clamp(2rem, 4vw, 3rem); background: var(--color-background-subtle); }
-.album-page__title { margin: 0 0 var(--space-3); color: var(--color-heading); font-size: var(--text-4xl); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); text-align: center; }
+.album-page__title { margin: 0 0 var(--space-3); color: var(--color-heading); font-size: var(--text-3xl); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); text-align: center; }
 .album-page__note { max-width: 44rem; margin: var(--space-10) auto 0; color: var(--color-text-secondary); font-size: var(--text-sm); line-height: var(--line-height-relaxed); text-align: center; }
 .album-page__attribution { margin: 0 auto var(--space-8); font-size: var(--text-base); }
 .album-page__note a { color: var(--color-link); font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 0.15em; }
@@ -516,6 +516,7 @@
 }
 
 @media (max-width: 560px) {
+  .album-page__title { font-size: clamp(1.5rem, 6vw, 2rem); }
   .utility-bar { font-size: 0.7rem; }
   .utility-bar__inner { grid-template-columns: 1fr auto; gap: 0.5rem; }
   .utility-bar__email { display: none; }
