@@ -175,9 +175,9 @@ export default function HomePage() {
         <div className="home-hero__content container">
           <div className="home-hero__copy" data-scroll-reveal="left">
             <p className="home-eyebrow">Lee Plumbing · Gauteng, South Africa</p>
-            <h1 id="home-title">Dependable plumbing and water support.</h1>
+            <h1 id="home-title">Plumbing, metering and supply support.</h1>
             <p className="home-hero__summary">
-              Maintenance and supply support for homes, facilities and projects.
+              Maintenance, repairs and materials supply for homes, facilities and project teams.
             </p>
             <div className="home-hero__actions">
               <a className="button button--light" href="/contact">
@@ -210,9 +210,9 @@ export default function HomePage() {
               View all services <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <div className="service-grid" data-scroll-reveal>
+          <div className="service-grid">
             {serviceLinks.map(({ label, description, href, image, imageAlt, imagePosition }) => (
-              <article className="service-card" key={href}>
+              <article className="service-card" key={href} data-scroll-reveal>
                 <a className="service-card__link" href={href}>
                   <div className="service-card__image-wrap">
                     <img
