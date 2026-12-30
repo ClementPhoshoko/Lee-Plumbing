@@ -1,4 +1,4 @@
-.contact-page { min-width: 0; background: var(--color-background-subtle); }
+.contact-page.section { min-width: 0; padding-block: clamp(3.5rem, 5vw, 5rem); background: var(--color-background-subtle); }
 .contact-page__heading { max-width: 49rem; }
 .contact-page__eyebrow { margin: 0; color: var(--brand-blue-700); font-size: var(--text-xs); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-caps); line-height: var(--line-height-snug); text-transform: uppercase; }
 .contact-page h1,
