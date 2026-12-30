@@ -291,6 +291,26 @@ export default function HomePage() {
         <BrushDivider fill="var(--color-background)" />
       </section>
 
+      <section className="home-registration home-brush-section section" aria-labelledby="home-registration-title">
+        <div className="container" data-scroll-reveal>
+          <div className="home-registration__heading">
+            <div>
+              <p className="home-eyebrow home-eyebrow--light">Company details</p>
+              <h2 id="home-registration-title">Registration information for client due diligence.</h2>
+            </div>
+            <Link className="text-link" to="/compliance">
+              Compliance &amp; registration <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <dl className="home-registration__facts">
+            <div><dt>CIPC registration</dt><dd>2018/534221/07</dd></div>
+            <div><dt>CSD supplier number</dt><dd>MAAA0710652</dd></div>
+            <div><dt>PIRB company ID</dt><dd>76206</dd></div>
+          </dl>
+        </div>
+        <BrushDivider fill="var(--color-background)" />
+      </section>
+
       <HomeReviews />
 
       <section className="home-contact home-brush-section section" aria-labelledby="home-contact-title">

@@ -63,7 +63,7 @@ accreditation or performance claim.
 
   Telephone                           076 405 8798
 
-  Email                               netshivhazwaulueoholdings@gmail.com
+  Email                               info@leeplumbing.co.za
 
   CIPC registration number            2018/534221/07
 
@@ -75,7 +75,7 @@ accreditation or performance claim.
   -------------------------------------------------------------------------
 
 **Website contact actions** - Telephone link: `tel:0764058798` - Email
-link: `mailto:netshivhazwaulueoholdings@gmail.com` - Display the address
+link: `mailto:info@leeplumbing.co.za` - Display the address
 as supplied. Add a map only after confirming the exact map
 pin/location. - A WhatsApp contact link may be added only after
 confirming that the number is WhatsApp-enabled.
@@ -286,7 +286,7 @@ authorised practitioner.
 
   Telephone                           076 405 8798
 
-  Email                               netshivhazwaulueoholdings@gmail.com
+  Email                               info@leeplumbing.co.za
   -------------------------------------------------------------------------
 
 ### CIPC
@@ -415,7 +415,7 @@ confidential supporting documents publicly without authorisation.
 ### Contact page
 
 Include: - Telephone: 076 405 8798 - Email:
-netshivhazwaulueoholdings@gmail.com - Address: 02 Ramokgopa,
+info@leeplumbing.co.za - Address: 02 Ramokgopa,
 Atteridgeville, Gauteng, 0008, South Africa - A short enquiry form with
 name, organisation (optional), email/phone, service required and
 message. - A privacy notice explaining how enquiry information is used.
@@ -526,7 +526,7 @@ location (optional) - Message / scope of work (required) - Optional
 attachment for specifications or scope documents
 
 Form behaviour: - Validate fields and show clear success/error
-messages. - Send submissions to `netshivhazwaulueoholdings@gmail.com`
+messages. - Send submissions to `info@leeplumbing.co.za`
 only after the mailbox and delivery method are tested. - Protect the
 form against spam. - Do not expose email credentials or API keys in
 frontend code. - Include an appropriate privacy notice and collect only

@@ -4,6 +4,7 @@ import SiteFooter from './components/layout/SiteFooter.jsx';
 import SiteHeader from './components/layout/SiteHeader.jsx';
 import AlbumPage from './pages/AlbumPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
+import CompliancePage from './pages/CompliancePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ServicePage from './pages/ServicePage.jsx';
 import ServicesPage from './pages/ServicesPage.jsx';
@@ -17,6 +18,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/compliance" element={<CompliancePage />} />
             <Route path="/album" element={<AlbumPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:serviceSlug" element={<ServicePage />} />
