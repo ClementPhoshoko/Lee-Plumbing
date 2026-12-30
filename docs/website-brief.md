@@ -530,11 +530,14 @@ location (optional) - Message / scope of work (required) - Optional
 attachment for specifications or scope documents
 
 Form behaviour: - Validate fields and show clear success/error
-messages. - Send submissions to `info@leeplumbing.co.za`
-only after the mailbox and delivery method are tested. - Protect the
-form against spam. - Do not expose email credentials or API keys in
-frontend code. - Include an appropriate privacy notice and collect only
-information needed to respond.
+messages. - The contact form uses the Vercel serverless endpoint at
+`/api/contact` and Resend to deliver submissions to
+`info@leeplumbing.co.za`. - Keep the Resend API key in server-side
+environment variables, never in frontend code. - Keep a honeypot and
+other proportionate spam protection in place. - Test delivery after
+Resend domain verification and environment configuration. - Include an
+appropriate privacy notice and collect only information needed to
+respond.
 
 ------------------------------------------------------------------------
 

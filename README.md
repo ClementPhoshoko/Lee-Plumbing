@@ -11,6 +11,18 @@ npm run dev
 
 Vite prints a local URL in the terminal. Open it to see the shared header and footer shell. Use `npm run build` to create a production build and `npm run preview` to preview it locally.
 
+## Contact form email delivery
+
+The contact form sends submissions through the Vercel serverless function at `/api/contact`, which calls the Resend API. The email uses a responsive, table-based HTML template with the Lee Plumbing logo; the matching plain-text version is included for clients that prefer it. The Resend API key stays on the server and is never exposed through a `VITE_` variable.
+
+1. Add and verify `leeplumbing.co.za` in Resend. Add the DNS records Resend requests. Keep HostAfrica's existing MX records; if Resend requests an SPF value at a hostname that already has SPF, merge the mechanisms into the existing SPF record instead of publishing a second SPF record.
+2. Create a Resend API key with **Sending access**, restricted to the verified Lee Plumbing domain.
+3. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `CONTACT_TO_EMAIL`. Keep `.env.local` private; it is ignored by Git.
+4. Add the same variables in Vercel under **Project Settings → Environment Variables** for the environments you deploy. Redeploy after saving them.
+5. Run the complete local site and serverless function with `npx vercel dev`. `npm run dev` starts Vite only, so its local server does not run `/api/contact`.
+
+Use a sender address on the verified domain, such as `Lee Plumbing <info@leeplumbing.co.za>`, and keep the recipient as `info@leeplumbing.co.za`. The form uses the submitter address as `Reply-To` so the team can reply directly.
+
 ## Project structure
 
 ```text

@@ -17,9 +17,10 @@ const serviceOptions = [
 function ContactForm() {
   const [service, setService] = useState('');
   const [serviceError, setServiceError] = useState(false);
+  const [submissionState, setSubmissionState] = useState('idle');
   const serviceFieldRef = useRef(null);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
@@ -29,24 +30,38 @@ function ContactForm() {
       return;
     }
     const values = new FormData(form);
-    const subject = `Website enquiry${service ? ` — ${service}` : ''}`;
-    const body = [
-      `Name: ${values.get('name')}`,
-      `Organisation: ${values.get('organisation') || 'Not provided'}`,
-      `Email: ${values.get('email')}`,
-      `Phone: ${values.get('phone') || 'Not provided'}`,
-      `Service: ${service}`,
-      '',
-      'Enquiry:',
-      values.get('message'),
-    ].join('\n');
-
-    window.location.href = `mailto:${businessEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmissionState('sending');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.get('name'),
+          organisation: values.get('organisation'),
+          email: values.get('email'),
+          phone: values.get('phone'),
+          service,
+          message: values.get('message'),
+          website: values.get('website'),
+        }),
+      });
+      if (!response.ok) throw new Error('Contact submission failed');
+      form.reset();
+      setService('');
+      setServiceError(false);
+      setSubmissionState('success');
+    } catch {
+      setSubmissionState('error');
+    }
   }
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-form__fields">
+        <div className="contact-form__honeypot" aria-hidden="true">
+          <label htmlFor="contact-website">Leave this field empty</label>
+          <input autoComplete="off" id="contact-website" name="website" tabIndex={-1} />
+        </div>
         <FormField id="contact-name" label="Your name">
           <input autoComplete="name" id="contact-name" name="name" required />
         </FormField>
@@ -79,10 +94,20 @@ function ContactForm() {
         </FormField>
       </div>
       <div className="contact-form__submit-row">
-        <button className="button button--primary" type="submit">
-          Continue to email <ArrowRight size={17} aria-hidden="true" />
+        <button className="button button--primary" type="submit" disabled={submissionState === 'sending'}>
+          {submissionState === 'sending' ? 'Sending…' : 'Send enquiry'}
+          {submissionState !== 'sending' && <ArrowRight size={17} aria-hidden="true" />}
         </button>
-        <p>Your email app will open with the enquiry ready for you to review and send.</p>
+        {submissionState === 'success' && (
+          <p className="contact-form__status contact-form__status--success" role="status">
+            Thank you. Your enquiry has been sent to Lee Plumbing.
+          </p>
+        )}
+        {submissionState === 'error' && (
+          <p className="contact-form__status contact-form__status--error" role="alert">
+            We couldn’t send your enquiry right now. Please try again or email {businessEmail}.
+          </p>
+        )}
       </div>
       <p className="contact-form__privacy">
         We’ll use these details to respond to your enquiry. Please don’t include passwords, banking details or identity documents.

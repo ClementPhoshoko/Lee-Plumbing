@@ -8,6 +8,8 @@ dist/
 .env
 .env.*
 !.env.example
+/src/.env
+/src/.env.*
 
 # Logs
 npm-debug.log*

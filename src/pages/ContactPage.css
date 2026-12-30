@@ -41,7 +41,10 @@
 .form-field :is(input, select, textarea):focus-visible { outline: 2px solid var(--brand-blue-700); outline-offset: 2px; }
 .contact-form__field--wide { grid-column: 1 / -1; }
 .contact-form__submit-row { margin-top: var(--space-6); display: grid; justify-items: start; gap: var(--space-3); }
-.contact-form__submit-row p,
+.contact-form__honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.contact-form__status { max-width: 38rem; font-size: var(--text-sm); line-height: var(--line-height-relaxed); }
+.contact-form__status--success { color: var(--color-success); }
+.contact-form__status--error { color: var(--color-danger); }
 .contact-form__privacy { color: var(--color-text-muted); font-size: var(--text-xs); line-height: var(--line-height-relaxed); }
 .contact-form__privacy { max-width: 38rem; margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
 
