@@ -19,7 +19,7 @@ The contact form sends submissions through the Vercel serverless function at `/a
 2. Create a Resend API key with **Sending access**, restricted to the verified Lee Plumbing domain.
 3. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `CONTACT_TO_EMAIL`. Keep `.env.local` private; it is ignored by Git.
 4. Add the same variables in Vercel under **Project Settings → Environment Variables** for the environments you deploy. Redeploy after saving them.
-5. Run the complete local site and serverless function with `npx vercel dev`. `npm run dev` starts Vite only, so its local server does not run `/api/contact`.
+5. Run `npm run dev` for the site and local `/api/contact` route together on one Vite server. Its development-only middleware reuses the Vercel handler and reads the Resend variables from `.env` or `.env.local` on the server. Use `npx vercel dev` when you want to check behavior in Vercel's local runtime.
 
 Use a sender address on the verified domain, such as `Lee Plumbing <info@leeplumbing.co.za>`, and keep the recipient as `info@leeplumbing.co.za`. The form uses the submitter address as `Reply-To` so the team can reply directly.
 

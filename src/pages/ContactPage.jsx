@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.jsx';
 import PageMetadata from '../components/seo/PageMetadata.jsx';
@@ -14,10 +14,37 @@ const serviceOptions = [
   { label: 'Not sure yet', value: 'Not sure yet' },
 ];
 
+function useContactScrollReveal() {
+  useLayoutEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const elements = document.querySelectorAll('.contact-page [data-scroll-reveal]');
+    if (!elements.length) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+
+    document.documentElement.classList.add('contact-motion-ready');
+    elements.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('contact-motion-ready');
+      elements.forEach((element) => element.classList.remove('is-visible'));
+    };
+  }, []);
+}
+
 function ContactForm() {
   const [service, setService] = useState('');
   const [serviceError, setServiceError] = useState(false);
   const [submissionState, setSubmissionState] = useState('idle');
+  const [submissionDiagnostic, setSubmissionDiagnostic] = useState('');
   const serviceFieldRef = useRef(null);
 
   async function handleSubmit(event) {
@@ -30,6 +57,7 @@ function ContactForm() {
       return;
     }
     const values = new FormData(form);
+    setSubmissionDiagnostic('');
     setSubmissionState('sending');
     try {
       const response = await fetch('/api/contact', {
@@ -45,7 +73,11 @@ function ContactForm() {
           website: values.get('website'),
         }),
       });
-      if (!response.ok) throw new Error('Contact submission failed');
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        setSubmissionDiagnostic(result.diagnostic || '');
+        throw new Error('Contact submission failed');
+      }
       form.reset();
       setService('');
       setServiceError(false);
@@ -104,9 +136,10 @@ function ContactForm() {
           </p>
         )}
         {submissionState === 'error' && (
-          <p className="contact-form__status contact-form__status--error" role="alert">
+          <div className="contact-form__status contact-form__status--error" role="alert">
             We couldn’t send your enquiry right now. Please try again or email {businessEmail}.
-          </p>
+            {import.meta.env.DEV && submissionDiagnostic && <p>{submissionDiagnostic}</p>}
+          </div>
         )}
       </div>
       <p className="contact-form__privacy">
@@ -117,6 +150,8 @@ function ContactForm() {
 }
 
 export default function ContactPage() {
+  useContactScrollReveal();
+
   return (
     <div className="contact-page section">
       <PageMetadata
@@ -125,14 +160,14 @@ export default function ContactPage() {
         path="/contact"
       />
       <div className="container">
-        <header className="contact-page__heading">
+        <header className="contact-page__heading" data-scroll-reveal>
           <p className="contact-page__eyebrow">Contact Lee Plumbing</p>
           <h1>Tell us what you need.</h1>
           <p>Share a few details about your plumbing, metering, maintenance or supply requirement and we’ll get back to you.</p>
         </header>
 
         <div className="contact-page__layout">
-          <section className="contact-page__information" aria-labelledby="contact-information-title">
+          <section className="contact-page__information" data-scroll-reveal aria-labelledby="contact-information-title">
             <h2 id="contact-information-title">Talk to our team</h2>
             <p>Call or email directly, or send an enquiry using the form.</p>
             <address className="contact-page__methods">
@@ -159,7 +194,7 @@ export default function ContactPage() {
             </figure>
           </section>
 
-          <section className="contact-page__form-section" aria-labelledby="contact-form-title">
+          <section className="contact-page__form-section" data-scroll-reveal aria-labelledby="contact-form-title">
             <div className="contact-page__form-heading">
               <p className="contact-page__eyebrow">Request a quote</p>
               <h2 id="contact-form-title">Send an enquiry</h2>

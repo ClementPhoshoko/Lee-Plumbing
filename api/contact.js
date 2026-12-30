@@ -12,6 +12,10 @@ function sendJson(response, status, payload) {
   return response.status(status).json(payload);
 }
 
+function localDiagnostic(request, message) {
+  return request.localContactApi === true ? { diagnostic: message } : {};
+}
+
 export default async function handler(request, response) {
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST');
@@ -69,6 +73,7 @@ export default async function handler(request, response) {
   try {
     const resendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(15_000),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
@@ -84,13 +89,29 @@ export default async function handler(request, response) {
     });
 
     if (!resendResponse.ok) {
-      console.error('Resend rejected a contact enquiry with status', resendResponse.status);
-      return sendJson(response, 502, { error: 'Email delivery failed.' });
+      const providerError = await resendResponse.json().catch(() => null);
+      const errorName = typeof providerError?.name === 'string' ? providerError.name.slice(0, 80) : 'unknown_error';
+      const errorMessage = typeof providerError?.message === 'string'
+        ? providerError.message.replace(/\s+/g, ' ').slice(0, 300)
+        : 'No provider error message returned.';
+      console.error('Resend rejected a contact enquiry:', {
+        status: resendResponse.status,
+        name: errorName,
+        message: errorMessage,
+      });
+      return sendJson(response, 502, {
+        error: 'Email delivery failed.',
+        ...localDiagnostic(request, `Resend returned HTTP ${resendResponse.status} (${errorName}): ${errorMessage}`),
+      });
     }
 
     return sendJson(response, 200, { ok: true });
-  } catch {
-    console.error('Could not reach Resend while sending a contact enquiry.');
-    return sendJson(response, 502, { error: 'Email delivery failed.' });
+  } catch (error) {
+    const networkError = error instanceof Error ? error.message.slice(0, 300) : 'Unknown network error.';
+    console.error('Could not reach Resend while sending a contact enquiry:', networkError);
+    return sendJson(response, 502, {
+      error: 'Email delivery failed.',
+      ...localDiagnostic(request, `Could not reach Resend: ${networkError}`),
+    });
   }
 }
