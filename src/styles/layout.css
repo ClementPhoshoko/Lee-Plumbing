@@ -328,7 +328,6 @@
 .home-eyebrow--light { color: var(--brand-blue-700); }
 .home-section-heading .home-eyebrow::before { width: 0.45rem; height: 0.45rem; margin-right: 0.55rem; display: inline-block; border-radius: var(--radius-pill); background: var(--brand-blue-500); content: ''; vertical-align: 0.08rem; }
 .home-section-heading > .text-link { flex: 0 0 auto; margin: 0 0 0.3rem; }
-.home-reviews__heading > div:first-child { min-width: 0; }
 
 .service-grid { min-width: 0; margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem); }
 .service-card { min-width: 0; overflow: visible; }
@@ -365,20 +364,17 @@
 .home-registration__heading { display: flex; align-items: end; justify-content: space-between; gap: clamp(1rem, 3vw, 2rem); }
 .home-registration__heading h2 { max-width: 42rem; margin-top: 0.7rem; color: var(--brand-navy-900); font-size: var(--text-3xl); letter-spacing: var(--letter-spacing-heading); }
 .home-registration__heading > .text-link { flex: 0 0 auto; margin-bottom: 0.3rem; }
-.home-registration__facts { margin: var(--space-8) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.home-registration__facts > div { min-width: 0; padding: 0 var(--space-6); border-left: 1px solid var(--color-border); }
-.home-registration__facts > div:first-child { padding-left: 0; border-left: 0; }
-.home-registration__facts dt { color: var(--color-text-secondary); font-size: var(--text-sm); }
-.home-registration__facts dd { margin-top: var(--space-2); color: var(--brand-navy-900); font-size: var(--text-lg); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.home-registration__summary { max-width: 48rem; margin-top: var(--space-6); color: var(--color-text-secondary); font-size: var(--text-base); line-height: var(--line-height-relaxed); }
 
 .home-reviews { background: var(--color-background); }
 .home-reviews__heading { margin-bottom: 0; }
+.home-reviews__heading > div:first-child { min-width: 0; }
 .home-reviews__controls { flex: 0 0 auto; display: flex; gap: var(--space-2); }
 .home-reviews__controls--mobile { display: none; }
 .home-reviews__controls button { width: var(--button-height-md); height: var(--button-height-md); display: grid; place-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--brand-navy-900); cursor: pointer; transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
 .home-reviews__controls button:hover:not(:disabled) { border-color: var(--brand-blue-700); background: var(--brand-blue-700); color: var(--color-text-inverted); }
 .home-reviews__controls button:disabled { color: var(--neutral-400); cursor: default; }
-.home-reviews__draft-note { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-xs); }
+.home-reviews__sample-note { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-xs); }
 .home-reviews__grid { --reviews-gap: clamp(1rem, 2vw, 1.5rem); min-width: 0; margin-top: var(--space-8); padding: 0 0 var(--space-4); display: flex; gap: var(--reviews-gap); overflow-x: auto; overscroll-behavior-inline: contain; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-color: var(--neutral-300) transparent; scrollbar-width: thin; }
 .home-review { min-width: 0; flex: 0 0 calc(33.333% - 1rem); margin: 0; display: flex; flex-direction: column; align-items: flex-start; scroll-snap-align: start; }
 .home-review__rating { margin-bottom: var(--space-4); display: inline-flex; gap: 0.15rem; color: var(--color-warning); }
@@ -396,8 +392,9 @@
 .home-contact__phone svg { color: var(--brand-blue-700); }
 
 .album-page { padding-top: clamp(2rem, 4vw, 3rem); background: var(--color-background-subtle); }
-.album-page__title { margin: 0 0 var(--space-8); color: var(--color-heading); font-size: var(--text-4xl); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); text-align: center; }
+.album-page__title { margin: 0 0 var(--space-3); color: var(--color-heading); font-size: var(--text-4xl); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-heading); text-align: center; }
 .album-page__note { max-width: 44rem; margin: var(--space-10) auto 0; color: var(--color-text-secondary); font-size: var(--text-sm); line-height: var(--line-height-relaxed); text-align: center; }
+.album-page__attribution { margin: 0 auto var(--space-8); font-size: var(--text-base); }
 .album-page__note a { color: var(--color-link); font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 0.15em; }
 .album-page__note a:hover { color: var(--color-link-hover); }
 .album-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
@@ -486,12 +483,12 @@
   .home-hero__image { height: 21rem; }
   .home-sectors__inner,
   .home-approach__inner { grid-template-columns: 1fr; gap: 2.25rem; }
-  .home-review { flex-basis: calc(50% - 0.75rem); }
   .home-sectors__image-wrap { max-width: min(100%, 30rem); aspect-ratio: 4 / 3; margin-inline: auto; }
   .home-contact__inner { grid-template-columns: minmax(6rem, 0.3fr) minmax(0, 1fr); align-items: center; gap: 1.5rem 2rem; }
   .home-contact__avatar { grid-row: span 2; max-width: 9rem; height: 11rem; }
   .home-contact__actions { grid-column: 2; }
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-review { flex-basis: calc(50% - 0.75rem); }
 }
 
 @media (max-width: 700px) {
@@ -526,25 +523,6 @@
   .home-hero { padding-top: 2rem; padding-bottom: 5.5rem; }
   .home-hero__actions { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 1rem 1.25rem; }
   .home-section-heading { align-items: flex-start; flex-direction: column; gap: 1rem; }
-  .home-section-heading h2,
-  .home-sectors h2,
-  .home-approach h2,
-  .home-contact h2 { font-size: clamp(1.5rem, 6vw, 2rem); }
-  .home-contact__inner { grid-template-columns: 1fr; gap: 1.25rem; }
-  .home-contact__avatar { width: 7rem; height: 8rem; grid-row: auto; }
-  .home-contact__actions { grid-column: auto; }
-  .home-registration__heading h2 { font-size: clamp(1.5rem, 6vw, 2rem); }
-  .home-registration__facts { grid-template-columns: 1fr; gap: var(--space-4); }
-  .home-registration__facts > div,
-  .home-registration__facts > div:first-child { padding: 0; border: 0; }
-  .home-registration__facts dd { margin-top: var(--space-1); font-size: var(--text-base); }
-  .home-sectors__image-wrap { max-width: min(100%, 26rem); aspect-ratio: 4 / 3; }
-  .service-grid { grid-template-columns: 1fr; }
-  .service-card__image-wrap { aspect-ratio: 16 / 10; }
-  .client-list { grid-template-columns: 1fr; }
-  .home-page .section { padding-block: 3.25rem; }
-  .home-page .home-brush-section { padding-bottom: 5rem; }
-  .brush-divider { height: 3.75rem; }
   .home-reviews__heading { align-items: flex-start; flex-direction: row; gap: 0.75rem; }
   .home-reviews__heading > div:first-child { flex: 1 1 auto; }
   .home-reviews__controls--desktop { display: none; }
@@ -557,6 +535,21 @@
   .home-review__rating svg { width: 14px; height: 14px; }
   .home-review blockquote { font-size: var(--text-base); line-height: var(--line-height-normal); }
   .home-review figcaption { margin-top: 0.75rem; }
+  .home-section-heading h2,
+  .home-sectors h2,
+  .home-approach h2,
+  .home-contact h2 { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .home-contact__inner { grid-template-columns: 1fr; gap: 1.25rem; }
+  .home-contact__avatar { width: 7rem; height: 8rem; grid-row: auto; }
+  .home-contact__actions { grid-column: auto; }
+  .home-registration__heading h2 { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .home-sectors__image-wrap { max-width: min(100%, 26rem); aspect-ratio: 4 / 3; }
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card__image-wrap { aspect-ratio: 16 / 10; }
+  .client-list { grid-template-columns: 1fr; }
+  .home-page .section { padding-block: 3.25rem; }
+  .home-page .home-brush-section { padding-bottom: 5rem; }
+  .brush-divider { height: 3.75rem; }
 }
 
 @media (max-width: 380px) {
@@ -571,7 +564,6 @@
   .home-hero h1 { font-size: clamp(2rem, 10vw, 2.35rem); }
   .home-hero__actions { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .home-hero__actions .button { width: 100%; }
-  .home-reviews__heading { align-items: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {

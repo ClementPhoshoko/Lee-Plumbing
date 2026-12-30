@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Droplets, Menu, Phone, Wrench, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import logoUrl from '../../assets/lee_plumbing_logo.png';
 import { businessEmail, businessPhone } from '../../data/contact.js';
 import { primaryLinks, serviceLinks } from '../../data/navigation.js';
@@ -8,9 +9,9 @@ const { display: phoneDisplay, href: phoneHref } = businessPhone;
 
 function BrandWordmark() {
   return (
-    <a className="brand-wordmark" href="/" aria-label="Lee Plumbing home">
+    <Link className="brand-wordmark" to="/" aria-label="Lee Plumbing home">
       <img src={logoUrl} alt="" />
-    </a>
+    </Link>
   );
 }
 
@@ -25,21 +26,21 @@ function MegaMenu({ onClose }) {
             Plumbing, water metering, materials supply and maintenance support
             for your requirements.
           </p>
-          <a className="text-link" href="/services" onClick={onClose}>
+          <Link className="text-link" to="/services" onClick={onClose}>
             Explore all services <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          </Link>
         </section>
 
         <nav className="mega-menu__links" aria-label="Service categories">
           {serviceLinks.map(({ label, description, href, Icon }) => (
-            <a className="mega-link" href={href} key={href} onClick={onClose}>
+            <Link className="mega-link" to={href} key={href} onClick={onClose}>
               <span className="mega-link__icon"><Icon size={19} strokeWidth={1.8} aria-hidden="true" /></span>
               <span className="mega-link__copy">
                 <span className="mega-link__title">{label}</span>
                 <span className="mega-link__description">{description}</span>
               </span>
               <ArrowRight className="mega-link__arrow" size={16} aria-hidden="true" />
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -47,9 +48,9 @@ function MegaMenu({ onClose }) {
           <Droplets className="mega-menu__contact-icon" size={22} strokeWidth={1.7} aria-hidden="true" />
           <span className="mega-menu__eyebrow">Talk through your requirements</span>
           <a className="mega-menu__phone" href={phoneHref}>{phoneDisplay}</a>
-          <a className="button button--primary" href="/contact" onClick={onClose}>
+          <Link className="button button--primary" to="/contact" onClick={onClose}>
             Request a quote <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          </Link>
         </aside>
       </div>
     </div>
@@ -60,8 +61,8 @@ function MobileNavigation({ expanded, onToggleServices, onClose }) {
   return (
     <div className="mobile-navigation" id="mobile-navigation">
       <nav className="mobile-navigation__links" aria-label="Main navigation">
-        <a href="/" onClick={onClose}>Home</a>
-        <a href="/about" onClick={onClose}>About Us</a>
+        <Link to="/" onClick={onClose}>Home</Link>
+        <Link to="/about" onClick={onClose}>About Us</Link>
         <button
           className="mobile-navigation__accordion-trigger"
           type="button"
@@ -73,22 +74,22 @@ function MobileNavigation({ expanded, onToggleServices, onClose }) {
         </button>
         {expanded && (
           <div className="mobile-navigation__service-links" id="mobile-service-links">
-            <a href="/services" onClick={onClose}>All services</a>
+            <Link to="/services" onClick={onClose}>All services</Link>
             {serviceLinks.map(({ label, href }) => (
-              <a href={href} key={href} onClick={onClose}>{label}</a>
+              <Link to={href} key={href} onClick={onClose}>{label}</Link>
             ))}
           </div>
         )}
-        <a href="/sectors" onClick={onClose}>Who We Serve</a>
-        <a href="/compliance" onClick={onClose}>Compliance & Registration</a>
-        <a href="/contact" onClick={onClose}>Contact Us</a>
+        <Link to="/sectors" onClick={onClose}>Who We Serve</Link>
+        <Link to="/compliance" onClick={onClose}>Compliance & Registration</Link>
+        <Link to="/contact" onClick={onClose}>Contact Us</Link>
       </nav>
       <div className="mobile-navigation__contact">
         <span>Speak with Lee Plumbing</span>
         <a className="mobile-navigation__phone" href={phoneHref}>{phoneDisplay}</a>
-        <a className="button button--primary" href="/contact" onClick={onClose}>
+        <Link className="button button--primary" to="/contact" onClick={onClose}>
           Request a quote <ArrowRight size={16} aria-hidden="true" />
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -125,12 +126,12 @@ export default function SiteHeader() {
       <div className="utility-bar">
         <div className="utility-bar__inner">
           <p className="utility-bar__message">Plumbing, metering &amp; maintenance support</p>
-          <a className="utility-bar__quote" href="/contact">
+          <Link className="utility-bar__quote" to="/contact">
             Request a quote <ArrowRight size={15} aria-hidden="true" />
-          </a>
+          </Link>
           <div className="utility-bar__right">
             <a className="utility-bar__detail utility-bar__email" href={`mailto:${businessEmail}`}>{businessEmail}</a>
-            <a className="utility-bar__contact" href="/contact">Contact Us</a>
+            <Link className="utility-bar__contact" to="/contact">Contact Us</Link>
           </div>
         </div>
       </div>
@@ -144,11 +145,11 @@ export default function SiteHeader() {
 
           <nav className="desktop-navigation" aria-label="Main navigation">
             {primaryLinks.slice(0, 2).map(({ label, href, Icon }) => (
-              <a className="desktop-navigation__link" href={href} key={href}
+              <Link className="desktop-navigation__link" to={href} key={href}
                 onMouseEnter={() => setOpenMenu(null)}>
                 <Icon className="desktop-navigation__icon" size={15} strokeWidth={1.8} aria-hidden="true" />
                 {label}
-              </a>
+              </Link>
             ))}
             <button
               className={`desktop-navigation__link desktop-navigation__trigger ${openMenu === 'services' ? 'is-active' : ''}`}
@@ -163,11 +164,11 @@ export default function SiteHeader() {
               Services <ChevronDown size={15} className={openMenu === 'services' ? 'is-rotated' : ''} aria-hidden="true" />
             </button>
             {primaryLinks.slice(2).map(({ label, href, Icon }) => (
-              <a className="desktop-navigation__link" href={href} key={href}
+              <Link className="desktop-navigation__link" to={href} key={href}
                 onMouseEnter={() => setOpenMenu(null)}>
                 <Icon className="desktop-navigation__icon" size={15} strokeWidth={1.8} aria-hidden="true" />
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { albumImages } from '../data/album.js';
 import PageMetadata from '../components/seo/PageMetadata.jsx';
 
@@ -63,12 +64,17 @@ export default function AlbumPage() {
   return (
     <div className="album-page section">
       <PageMetadata
-        title="Plumbing & Water Metering Project Gallery | Lee Plumbing"
-        description="View plumbing, water-metering and related site-work photos from the Lee Plumbing project gallery."
+        title="Plumbing & Water Metering Work Examples | Lee Plumbing"
+        description="View selected plumbing, water-metering and related site-work examples, including work completed by the company director in a professional capacity."
         path="/album"
       />
       <div className="album-page__inner container">
-        <h1 className="album-page__title">Project Gallery</h1>
+        <h1 className="album-page__title">Selected Work Examples</h1>
+        <p className="album-page__note album-page__attribution">
+          Some photos show work completed by our director in a professional capacity. These are examples of the
+          director&rsquo;s experience and do not necessarily represent projects completed by Lee Plumbing.{' '}
+          <Link to="/contact">Contact Lee Plumbing</Link> to discuss your project requirements.
+        </p>
         <div className="album-grid">
           {visibleImages.map((image, index) => (
             <button
@@ -96,12 +102,6 @@ export default function AlbumPage() {
             Load more photos
           </button>
         ))}
-        {visibleCount >= albumImages.length && (
-          <p className="album-page__note">
-            These photos show examples of plumbing, water metering and related site work.{' '}
-            <a href="/contact">Contact Lee Plumbing</a> to discuss your project requirements.
-          </p>
-        )}
       </div>
 
       <dialog

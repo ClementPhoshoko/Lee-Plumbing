@@ -34,9 +34,9 @@ export default function ServicePage() {
               </ul>
             </section>
             <p className="service-page__note">Work is assessed against the specific requirements, availability, qualifications, registrations and scope of each project.</p>
-            <a className="button button--primary" href="/contact">
+            <Link className="button button--primary" to="/contact">
               Discuss this service <ArrowRight size={16} aria-hidden="true" />
-            </a>
+            </Link>
           </div>
           <figure className="service-page__image">
             <img src={image} alt={imageAlt} fetchPriority="high" />

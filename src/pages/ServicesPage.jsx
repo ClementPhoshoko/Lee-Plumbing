@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import PageMetadata from '../components/seo/PageMetadata.jsx';
 import { serviceLinks } from '../data/services.js';
 import './ServicePages.css';
@@ -21,14 +22,14 @@ export default function ServicesPage() {
         <div className="service-directory__grid">
           {serviceLinks.map(({ label, description, href, image, imageAlt }) => (
             <article className="service-directory__item" key={href}>
-              <a href={href}>
+              <Link to={href}>
                 <img src={image} alt={imageAlt} loading="lazy" />
                 <div>
                   <h2>{label}</h2>
                   <p>{description}</p>
                   <span>View service <ArrowRight size={16} aria-hidden="true" /></span>
                 </div>
-              </a>
+              </Link>
             </article>
           ))}
         </div>

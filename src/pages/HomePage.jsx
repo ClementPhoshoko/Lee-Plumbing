@@ -110,7 +110,7 @@ function HomeReviews() {
             </button>
           </div>
         </div>
-        <p className="home-reviews__draft-note">Draft reviews and ratings for layout approval.</p>
+        <p className="home-reviews__sample-note">Sample reviews shown for layout preview.</p>
         <div className="home-reviews__grid" id="home-reviews-list" ref={reviewsTrackRef} role="region" aria-label="Customer reviews" tabIndex={0} data-scroll-reveal>
           {customerReviews.slice(0, visibleCount).map(({ quote, name, rating }) => (
             <figure className="home-review" key={name}>
@@ -180,12 +180,12 @@ export default function HomePage() {
               Maintenance, repairs and materials supply for homes, facilities and project teams.
             </p>
             <div className="home-hero__actions">
-              <a className="button button--light" href="/contact">
+              <Link className="button button--light" to="/contact">
                 Request a quote <ArrowRight size={17} aria-hidden="true" />
-              </a>
-              <a className="home-hero__secondary-link" href="/services">
+              </Link>
+              <Link className="home-hero__secondary-link" to="/services">
                 Explore services <ArrowRight size={17} aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
           <figure className="home-hero__image" data-scroll-reveal="right">
@@ -206,14 +206,14 @@ export default function HomePage() {
               <p className="home-eyebrow home-eyebrow--light">Our services</p>
               <h2 id="home-services-title">Practical support across plumbing and supply.</h2>
             </div>
-            <a className="text-link" href="/services">
+            <Link className="text-link" to="/services">
               View all services <ArrowRight size={16} aria-hidden="true" />
-            </a>
+            </Link>
           </div>
           <div className="service-grid">
             {serviceLinks.map(({ label, description, href, image, imageAlt, imagePosition }) => (
               <article className="service-card" key={href} data-scroll-reveal>
-                <a className="service-card__link" href={href}>
+                <Link className="service-card__link" to={href}>
                   <div className="service-card__image-wrap">
                     <img
                       src={image}
@@ -229,7 +229,7 @@ export default function HomePage() {
                       Learn more <ArrowRight size={16} aria-hidden="true" />
                     </span>
                   </div>
-                </a>
+                </Link>
               </article>
             ))}
           </div>
@@ -268,9 +268,9 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <a className="button button--primary" href="/sectors">
+            <Link className="button button--primary" to="/sectors">
               See who we serve <ArrowRight size={16} aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
         <BrushDivider fill="var(--color-background-subtle)" />
@@ -288,7 +288,7 @@ export default function HomePage() {
             sourcing and transparent invoicing.
           </p>
         </div>
-        <BrushDivider fill="var(--color-background)" />
+        <BrushDivider fill="var(--color-background-muted)" />
       </section>
 
       <section className="home-registration home-brush-section section" aria-labelledby="home-registration-title">
@@ -296,17 +296,15 @@ export default function HomePage() {
           <div className="home-registration__heading">
             <div>
               <p className="home-eyebrow home-eyebrow--light">Company details</p>
-              <h2 id="home-registration-title">Registration information for client due diligence.</h2>
+              <h2 id="home-registration-title">Company and supplier details.</h2>
             </div>
             <Link className="text-link" to="/compliance">
               Compliance &amp; registration <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <dl className="home-registration__facts">
-            <div><dt>CIPC registration</dt><dd>2018/534221/07</dd></div>
-            <div><dt>CSD supplier number</dt><dd>MAAA0710652</dd></div>
-            <div><dt>PIRB company ID</dt><dd>76206</dd></div>
-          </dl>
+          <p className="home-registration__summary">
+            Company registration and procurement information for client enquiries.
+          </p>
         </div>
         <BrushDivider fill="var(--color-background)" />
       </section>
@@ -324,9 +322,9 @@ export default function HomePage() {
             <p>Contact Lee Plumbing to discuss your requirements and request a quotation.</p>
           </div>
           <div className="home-contact__actions">
-            <a className="button button--primary" href="/contact">
+            <Link className="button button--primary" to="/contact">
               Request a quote <ArrowRight size={17} aria-hidden="true" />
-            </a>
+            </Link>
             <a className="home-contact__phone" href={businessPhone.href}>
               <Phone size={17} aria-hidden="true" /> {businessPhone.display}
             </a>

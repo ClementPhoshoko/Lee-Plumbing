@@ -17,9 +17,9 @@ Use the existing project breakpoints as starting points and adjust only when the
 
 | Range | Layout intent |
 | --- | --- |
-| Above 1120px | Full desktop composition with spacious two-column sections and three service/review columns. |
+| Above 1120px | Full desktop composition with spacious two-column sections and three service columns. |
 | 901–1120px | Compact desktop composition. Tighten gaps and typography before changing the content order. |
-| 701–900px | Tablet composition. Collapse the site navigation to its mobile menu; use two-column service and review layouts where they fit. |
+| 701–900px | Tablet composition. Collapse the site navigation to its mobile menu; use two-column service layouts where they fit. |
 | 561–700px | Narrow tablet / large phone. Stack the hero and reduce multi-column content as needed. |
 | Up to 560px | Phone composition. Use one-column content, compact section spacing, and full-width controls where appropriate. |
 

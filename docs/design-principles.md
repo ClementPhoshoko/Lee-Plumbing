@@ -19,6 +19,7 @@ Use these principles across every page and shared component. They combine establ
 ## 3. Establish hierarchy and visual rhythm
 
 - Use a consistent grid, alignment, type scale, spacing rhythm, and color roles. Keep their values in `src/styles/tokens.css` where practical.
+- Keep vertical spacing between repeated sections deliberate. Avoid stacking large top margins and top padding on every section; use padding only for the breathing room needed inside a divider or background edge.
 - Guide attention with scale, contrast, placement, and spacing. Reserve the strongest emphasis for the page heading and primary action.
 - Group related content with proximity and alignment before adding lines, cards, shadows, or backgrounds.
 - Use varied layouts when they support the content. Avoid repeating identical card grids, arbitrary background changes, excessive borders, glows, gradients, and ornament.

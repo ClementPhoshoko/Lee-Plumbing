@@ -1,5 +1,6 @@
 import React, { useLayoutEffect } from 'react';
 import { ArrowRight, Eye, MessageCircle, PackageCheck, ShieldCheck, Target, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import meterImage from '../assets/who_we_serve.jpeg';
 import pipeworkImage from '../assets/services/1000423648.jpg';
 import PageMetadata from '../components/seo/PageMetadata.jsx';
@@ -148,9 +149,9 @@ export default function AboutPage() {
             <h2 id="about-cta-title">Let’s work together.</h2>
             <p>Have a plumbing, water metering or maintenance requirement? Speak to Lee Plumbing about your needs.</p>
           </div>
-          <a className="button button--light about-cta__button" data-scroll-reveal href="/contact">
+          <Link className="button button--light about-cta__button" data-scroll-reveal to="/contact">
             Contact Us <ArrowRight size={17} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
         <AboutBrushDivider fill="var(--neutral-900)" />
       </section>
